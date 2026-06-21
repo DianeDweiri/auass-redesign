@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { getLatestNews } from "@/lib/news";
+import AstroAssistant from "@/components/AstroAssistant";
 
 export default async function Home({
   params,
@@ -56,6 +57,12 @@ export default async function Home({
             </a>
           ))}
         </div>
+      </section>
+
+      <section id="astro" className="px-6 py-20 max-w-4xl mx-auto scroll-mt-20">
+        <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">{locale === "ar" ? "معلومات فلكية" : "Astronomical Information"}</h2>
+        <p className="text-center text-gray-400 mb-10">{locale === "ar" ? "اسأل مساعدنا الفلكي الذكي عن أي معلومة أو تطبيق فلكي." : "Ask our AI astronomy assistant about any topic or app."}</p>
+        <AstroAssistant locale={locale} />
       </section>
 
       <section id="news" className="px-6 py-20 max-w-6xl mx-auto">
