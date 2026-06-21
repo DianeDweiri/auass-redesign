@@ -13,7 +13,7 @@ const navSections: NavSection[] = [
     links: [
       { key: "home", href: "#home" },
       { key: "news", href: "/news", isRoute: true },
-      { key: "mediaCenter", href: "#media" },
+      { key: "mediaCenter", href: "/media-center", isRoute: true },
       { key: "library", href: "#library" },
     ],
   },
@@ -58,15 +58,17 @@ export default function Navbar({ logoTitle, logoSubtitle }: { logoTitle: string;
   const isHome = pathname === "/";
 
   useEffect(() => {
-    if (!isHome) return;
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+    if (isHome) {
       const sections = ["home", "news", "goals", "director", "secretary", "high-council"];
       for (const id of [...sections].reverse()) {
         const el = document.getElementById(id);
         if (el && window.scrollY >= el.offsetTop - 120) {
           setActiveSection(id);
           break;
+
+          }
         }
       }
     };
