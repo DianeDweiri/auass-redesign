@@ -1,0 +1,154 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+
+export default function Home() {
+  const tHero = useTranslations("hero");
+  const tNav = useTranslations("nav");
+  const tGoals = useTranslations("goals");
+  const tDirector = useTranslations("director");
+  const tSecretary = useTranslations("secretary");
+  const tCouncil = useTranslations("council");
+
+  const structureItems = [
+    { href: "#goals", labelKey: "goals", descKey: "goalsDesc" },
+    { href: "#director", labelKey: "director", descKey: "directorDesc" },
+    { href: "#secretary", labelKey: "secretary", descKey: "secretaryDesc" },
+    { href: "#high-council", labelKey: "highCouncil", descKey: "highCouncilDesc" },
+  ];
+
+  const newsItems = [
+    { title: "New Astronomy Collaboration Announced", desc: "AUASS partners with international observatories to enhance space research." },
+    { title: "Lunar Observation Program", desc: "A new initiative to study lunar surface changes over time." },
+    { title: "Student Space Research Grants", desc: "Supporting young researchers in astronomy and astrophysics." },
+  ];
+
+  const goalsItems = tGoals.raw("items") as { title: string; desc: string }[];
+  const councilMembers = tCouncil.raw("members") as {
+    name: string;
+    role: string;
+    email?: string;
+    image?: string;
+  }[];
+
+  return (
+    <main className="scroll-smooth">
+      <section id="home" className="min-h-screen flex items-center justify-center px-6">
+        <div className="text-center max-w-3xl">
+          <h1 className="text-4xl md:text-6xl font-bold leading-tight">{tHero("title")}</h1>
+          <p className="mt-6 text-gray-300 text-lg">{tHero("subtitle")}</p>
+        </div>
+      </section>
+
+      <section id="structure" className="px-6 py-24 max-w-6xl mx-auto">
+        <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">{tNav("structure")}</h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {structureItems.map((item) => (
+            <a
+            
+              key={item.href}
+              href={item.href}
+              className="p-6 rounded-xl border border-white/10 bg-white/5 hover:bg-blue-500/10 hover:border-blue-500/30 hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] transition-all duration-200 group"
+            >
+              <h3 className="font-semibold mb-2 group-hover:text-blue-300 transition-colors">{tNav(item.labelKey)}</h3>
+              <p className="text-sm text-gray-400">{tNav(item.descKey)}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section id="news" className="px-6 py-20 max-w-6xl mx-auto">
+        <h2 className="text-2xl md:text-3xl font-bold mb-10">Latest News</h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {newsItems.map((item, i) => (
+            <div
+              key={i}
+              className="p-6 rounded-xl border border-white/10 bg-white/5 hover:bg-blue-500/10 hover:border-blue-500/30 hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] transition-all duration-200"
+            >
+              <h3 className="text-lg font-semibold mb-3">{item.title}</h3>
+              <p className="text-sm text-gray-300">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="director" className="px-6 py-24 max-w-5xl mx-auto scroll-mt-20">
+        <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">{tDirector("title")}</h2>
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-8 md:p-10">
+          <div className="flex justify-center mb-6">
+            <div className="p-[4px] rounded-full bg-gradient-to-r from-amber-500 via-orange-400 to-yellow-500">
+              <div className="bg-white p-1 rounded-full">
+                <img src="/AUASSDierctor.jpg" alt={tDirector("name")} className="w-32 h-32 rounded-full object-cover" />
+              </div>
+            </div>
+          </div>
+          <h3 className="text-xl font-semibold text-center">{tDirector("name")}</h3>
+          <p className="text-center text-amber-400 mt-2">{tDirector("role")}</p>
+          <p className="text-center text-gray-400 mt-2 mb-8">{tDirector("sub")}</p>
+          <p className="text-gray-300 leading-relaxed whitespace-pre-line">{tDirector("message")}</p>
+          <div className="mt-10 pt-6 border-t border-white/10 text-center">
+            <h4 className="font-semibold">{tDirector("name")}</h4>
+            <p className="text-amber-400 mt-2">{tDirector("role")}</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="secretary" className="px-6 py-24 max-w-5xl mx-auto scroll-mt-20">
+        <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">{tSecretary("title")}</h2>
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-8 md:p-10">
+          <div className="flex justify-center mb-6">
+            <div className="p-[4px] rounded-full bg-gradient-to-r from-blue-500 via-cyan-400 to-blue-500">
+              <div className="bg-white p-1 rounded-full">
+                <img src="/awnikasawneh.png" alt={tSecretary("name")} className="w-32 h-32 rounded-full object-cover" />
+              </div>
+            </div>
+          </div>
+          <h3 className="text-xl font-semibold text-center">{tSecretary("name")}</h3>
+          <p className="text-center text-blue-400 mt-2">{tSecretary("role")}</p>
+          <p className="text-center text-gray-300 mt-4 mb-8">{tSecretary("sub")}</p>
+          <p className="text-gray-300 leading-relaxed whitespace-pre-line">{tSecretary("message")}</p>
+        </div>
+      </section>
+
+      <section id="goals" className="px-6 py-24 max-w-6xl mx-auto scroll-mt-24">
+        <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">{tGoals("title")}</h2>
+        <p className="text-center text-gray-300 max-w-4xl mx-auto mb-12">{tGoals("subtitle")}</p>
+        <div className="grid md:grid-cols-2 gap-6">
+          {goalsItems.map((item, i) => (
+            <div
+              key={i}
+              className="p-6 rounded-xl border border-white/10 bg-white/5 hover:bg-blue-500/10 hover:border-blue-500/30 hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] transition-all duration-200"
+            >
+              <h3 className="font-semibold mb-2">{item.title}</h3>
+              <p className="text-gray-300">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="high-council" className="px-6 py-24 max-w-7xl mx-auto">
+        <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">{tCouncil("title")}</h2>
+        <p className="text-center text-gray-400 mb-12">{tCouncil("subtitle")}</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {councilMembers.map((member, index) => (
+            <div
+              key={index}
+              className="p-4 rounded-xl border border-white/10 bg-white/5 hover:bg-blue-500/10 hover:border-blue-500/30 hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] transition-all duration-200"
+            >
+              <div className="flex justify-center mb-3">
+                {member.image ? (
+                  <img src={member.image} alt={member.name} className="w-16 h-16 rounded-full object-cover border-2 border-blue-400/40" />
+                ) : (
+                  <div className="w-16 h-16 rounded-full border border-white/20 bg-white/5" />
+                )}
+              </div>
+              <h3 className="text-sm font-semibold text-center">{member.name}</h3>
+              <p className="text-xs text-blue-400 text-center mt-2">{member.role}</p>
+              {member.email && <p className="text-xs text-gray-400 text-center mt-2 break-all">{member.email}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}

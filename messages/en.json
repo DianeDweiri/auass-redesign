@@ -1,0 +1,95 @@
+{
+  "nav": {
+    "main": "Main",
+    "structure": "Structure",
+    "info": "Info",
+    "actions": "Actions",
+    "home": "Home",
+    "news": "News",
+    "mediaCenter": "Media Center",
+    "library": "Library",
+    "goals": "Goals",
+    "goalsDesc": "Strategic objectives of AUASS.",
+    "director": "AUASS Director",
+    "directorDesc": "Leadership of the Arab Union.",
+    "secretary": "General Secretary",
+    "secretaryDesc": "Administrative and scientific coordination.",
+    "highCouncil": "High Council",
+    "highCouncilDesc": "Senior scientific and academic members.",
+    "astroInfo": "Astronomical Information",
+    "relatedSites": "Related Sites",
+    "affiliation": "Affiliation Request",
+    "contact": "Contact Us"
+  },
+  "hero": {
+    "title": "Arab Union for Astronomy & Space Sciences",
+    "subtitle": "A scientific platform dedicated to advancing astronomy, space research, and collaboration across the Arab world."
+  },
+  "structure": { "title": "AUASS Structure" },
+  "news": {
+    "title": "Latest News",
+    "items": [
+      { "title": "New Astronomy Collaboration Announced", "desc": "AUASS partners with international observatories to enhance space research." },
+      { "title": "Lunar Observation Program", "desc": "A new initiative to study lunar surface changes over time." },
+      { "title": "Student Space Research Grants", "desc": "Supporting young researchers in astronomy and astrophysics." }
+    ]
+  },
+  "goals": {
+    "title": "AUASS Goals",
+    "subtitle": "AUASS is dedicated to advancing astronomy, space sciences, and astrophysics throughout the Arab world by supporting education, research, innovation, international cooperation, and scientific capacity building for future generations.",
+    "items": [
+      { "title": "Scientific Development", "desc": "Raise the status of astronomy and space sciences and strengthen their contribution to scientific and technological advancement." },
+      { "title": "Space Technology", "desc": "Support research, satellite development, and space infrastructure capabilities across Arab countries." },
+      { "title": "Arab & Islamic Heritage", "desc": "Preserve and promote the rich astronomical heritage of Arab and Muslim scholars and its contribution to civilization." },
+      { "title": "Lunar Observation", "desc": "Encourage scientific methods and observational techniques for determining lunar months." },
+      { "title": "Education & Training", "desc": "Develop scientific talent through training, scholarships, and professional capacity-building programs." },
+      { "title": "Research Cooperation", "desc": "Promote collaboration, information exchange, and joint scientific projects among Arab countries." },
+      { "title": "Scientific Support", "desc": "Provide scientific consultation and expertise to institutions, organizations, and individuals." },
+      { "title": "Public Engagement", "desc": "Encourage public interest in astronomy and support scientific clubs and societies across the Arab world." },
+      { "title": "Publications & Conferences", "desc": "Organize conferences, workshops, exhibitions, and scientific publications dedicated to astronomy and space sciences." },
+      { "title": "Knowledge Resources", "desc": "Build expert databases, enrich scientific libraries, and promote writing and translation of trusted scientific resources." },
+      { "title": "International Cooperation", "desc": "Strengthen cooperation with international organizations and institutions sharing common interests in astronomy and space." },
+      { "title": "Future Scientists", "desc": "Support scholarships and scientific opportunities for Arab students and researchers in astronomy and space sciences." }
+    ]
+  },
+  "director": {
+    "title": "AUASS Director",
+    "name": "Prof. Hamid M.K. Al-Naimiy",
+    "role": "President of the Arab Union for Astronomy and Space Sciences",
+    "sub": "Director of the University of Sharjah • General Director of the Sharjah Academy for Space Science and Technology",
+    "message": "Twenty-five years after the establishment of the Arab Union for Astronomy and Space Sciences, AUASS continues to serve as a leading scientific and cultural institution dedicated to astronomy, space sciences, and atmospheric research across the Arab world.\n\nSince its foundation in 1998 in the Hashemite Kingdom of Jordan, the Union has contributed to supporting astronomical centers, encouraging scientific cooperation, and promoting the establishment of astronomy and space organizations throughout the region.\n\nAs Arab nations continue to invest in observatories, space agencies, and scientific research, AUASS remains committed to empowering future generations, advancing scientific knowledge, and strengthening the Arab world's contribution to astronomy and space sciences.\n\nOn the occasion of the Union's Silver Jubilee, Prof. Hamid M.K. Al-Naimiy expresses his gratitude to all scientists, researchers, educators, and enthusiasts who have contributed to the advancement of these fields and helped inspire the next generation of Arab scientists."
+  },
+  "secretary": {
+    "title": "General Secretary",
+    "name": "Dr. Eng. Awni Al-Khasawneh",
+    "role": "Secretary General",
+    "sub": "Leading AUASS in advancing astronomy and space sciences across the Arab world.",
+    "message": "Space science and astronomy are among the most important branches of modern science in progressing and ascending the life of nations and peoples.\n\nThe Arab Union for Astronomy and Space Sciences (AUASS) is a scientific organization headquartered in Amman, Jordan, dedicated to spreading knowledge in astronomy and space sciences.\n\nAUASS was established in 1998 and now includes more than 500 Arab scientists and researchers.\n\nIt is affiliated with international scientific organizations including the International Astronomical Union (IAU).\n\nAUASS works to support education, research, training, and scientific collaboration across the Arab world."
+  },
+  "council": {
+    "title": "High Council of AUASS",
+    "subtitle": "Scientists and leaders guiding astronomy and space sciences across the Arab world.",
+    "members": [
+      { "name": "Prof. Hamid M.K. Al-Naimiy", "role": "President of AUASS", "email": "alnaimiy1@gmail.com", "image": "/AUASSDierctor.jpg" },
+      { "name": "Dr. Eng. Awni Mohammed Al-Khasawneh", "role": "Secretary General of AUASS", "email": "kawni@yahoo.com", "image": "/awnikasawneh.png" },
+      { "name": "Dr. Mohammad Assiry", "role": "Vice President of AUASS", "email": "muhammedalassiry@gmail.com", "image": "/council/Mohammad Assiry.webp" },
+      { "name": "Prof. Shawqi Ali Al-Dalal", "role": "Vice President - Bahrain", "email": "jamalmimouni@yahoo.com", "image": "/council/Shawqi Ali Al-Dalal.png" },
+      { "name": "Prof. Mashhoor Ahmad Salameh AL-Wardat", "role": "Financial Secretary", "email": "", "image": "/council/Mashhoor Ahmad Salameh AL-wardat.png" },
+      { "name": "Prof. Mounib Eid", "role": "American University of Beirut", "email": "meid@aub.edu.lb", "image": "/council/Mounib-Eid.png" },
+      { "name": "Dr. Mohammad Nasser Al-Ahbabi", "role": "UAE Space Agency", "email": "", "image": "/council/Mohammad Nasser Al-Ahbabi.png" },
+      { "name": "Dr. Mohammed Amin Buknkol", "role": "Algerian Space Agency", "email": "buk22@mails.tsinghua.edu.cn", "image": "/council/Mohammed Amin Buknkol.png" },
+      { "name": "Dr. Hala Jassar", "role": "Kuwait University", "email": "hala.aljassar@ku.edu.kw", "image": "/council/Hala Jassar.png" },
+      { "name": "Dr. Saleh Al-Shaythani", "role": "Oman - Sultan Qaboos University", "email": "", "image": "" },
+      { "name": "Prof. Ashraf Shaker", "role": "National Institute for Astronomical Research", "email": "shaker@nriag.sci.eg", "image": "/council/Ashraf Shaker.png" },
+      { "name": "Dr. Saleh Nasr", "role": "Tunisia", "email": "salah1nasr1@gmail.com", "image": "/council/Saleh Nasr.png" },
+      { "name": "Dr. Ahmed Ra'afat Ghodiya", "role": "An-Najah National University", "email": "", "image": "/council/Ahmed Ra'afat Ghodiya.png" },
+      { "name": "Dr. Faisal Al-Abdali", "role": "Libyan Authority for Scientific Research", "email": "elabdli@hotmail.com", "image": "/council/Faisal Al-Abdal.png" },
+      { "name": "Dr. Hassane Darhmaoui", "role": "Al Akhawayn University", "email": "hdarhmaoui@aui.ma", "image": "/council/Hassane Darhmaoui.png" },
+      { "name": "Professor Majeed Mahmoud Jarad", "role": "Anbar University", "email": "majeedjarad@yahoo.com", "image": "/council/Majeed Mahmoud Jarad.png" },
+      { "name": "Mr. Saleh Mohammed Al-Saab", "role": "Saudi Arabia", "email": "Salsaab60@gmail.com", "image": "/council/Saleh Mohammed Al-Saab.png" },
+      { "name": "Dr. Suhail Masda", "role": "Al-Mahrah University", "email": "suhail.masda@gmail.com", "image": "/council/Suhail Masda.png" },
+      { "name": "Sheikh Ould Mohamed Nafi", "role": "Mauritanian Society of Astronomy", "email": "elycheikhnaviee@gmail.com", "image": "/council/Sheikh Ould Mohamed Naf.png" },
+      { "name": "Dr. Ali Taher", "role": "Sudan Institute of Natural Sciences", "email": "", "image": "" }
+    ]
+  }
+}
