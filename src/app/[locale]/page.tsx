@@ -1,14 +1,20 @@
-"use client";
+import { getTranslations } from "next-intl/server";
+import { getLatestNews } from "@/lib/news";
 
-import { useTranslations } from "next-intl";
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
 
-export default function Home() {
-  const tHero = useTranslations("hero");
-  const tNav = useTranslations("nav");
-  const tGoals = useTranslations("goals");
-  const tDirector = useTranslations("director");
-  const tSecretary = useTranslations("secretary");
-  const tCouncil = useTranslations("council");
+  const tHero = await getTranslations({ locale, namespace: "hero" });
+  const tNav = await getTranslations({ locale, namespace: "nav" });
+  const tGoals = await getTranslations({ locale, namespace: "goals" });
+  const tDirector = await getTranslations({ locale, namespace: "director" });
+  const tSecretary = await getTranslations({ locale, namespace: "secretary" });
+  const tCouncil = await getTranslations({ locale, namespace: "council" });
+  const tNews = await getTranslations({ locale, namespace: "news" });
 
   const structureItems = [
     { href: "#goals", labelKey: "goals", descKey: "goalsDesc" },
@@ -17,12 +23,7 @@ export default function Home() {
     { href: "#high-council", labelKey: "highCouncil", descKey: "highCouncilDesc" },
   ];
 
-  const newsItems = [
-    { title: "New Astronomy Collaboration Announced", desc: "AUASS partners with international observatories to enhance space research." },
-    { title: "Lunar Observation Program", desc: "A new initiative to study lunar surface changes over time." },
-    { title: "Student Space Research Grants", desc: "Supporting young researchers in astronomy and astrophysics." },
-  ];
-
+  const newsItems = await getLatestNews(3);
   const goalsItems = tGoals.raw("items") as { title: string; desc: string }[];
   const councilMembers = tCouncil.raw("members") as {
     name: string;
@@ -58,18 +59,37 @@ export default function Home() {
       </section>
 
       <section id="news" className="px-6 py-20 max-w-6xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold mb-10">Latest News</h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          {newsItems.map((item, i) => (
-            <div
-              key={i}
-              className="p-6 rounded-xl border border-white/10 bg-white/5 hover:bg-blue-500/10 hover:border-blue-500/30 hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] transition-all duration-200"
-            >
-              <h3 className="text-lg font-semibold mb-3">{item.title}</h3>
-              <p className="text-sm text-gray-300">{item.desc}</p>
-            </div>
-          ))}
+        <div className="flex items-center justify-between mb-10">
+          <h2 className="text-2xl md:text-3xl font-bold">{tNews("title")}</h2>
+          <a href={`/${locale}/news`} className="text-sm text-blue-400 hover:text-blue-300 transition-colors">
+            {locale === "ar" ? "عرض الكل ←" : "See all →"}
+          </a>
         </div>
+
+        {newsItems.length === 0 ? (
+          <p className="text-gray-500">{locale === "ar" ? "لا توجد أخبار حاليًا." : "No news available yet."}</p>
+        ) : (
+          <div className="grid md:grid-cols-3 gap-6">
+            {newsItems.map((item) => {
+              const title = locale === "ar" ? item.title_ar : item.title_en;
+              const content = locale === "ar" ? item.content_ar : item.content_en;
+              return (
+                <div
+                  key={item.id}
+                  className="rounded-xl border border-white/10 bg-white/5 hover:bg-blue-500/10 hover:border-blue-500/30 hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] transition-all duration-200 overflow-hidden"
+                >
+                  {item.image_url && (
+                    <img src={item.image_url} alt={title} className="w-full h-40 object-cover" />
+                  )}
+                  <div className="p-6">
+                    <h3 className="text-lg font-semibold mb-3">{title}</h3>
+                    <p className="text-sm text-gray-300 line-clamp-3">{content}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       <section id="director" className="px-6 py-24 max-w-5xl mx-auto scroll-mt-20">

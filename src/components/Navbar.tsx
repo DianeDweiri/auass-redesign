@@ -1,11 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/routing";
-import { useLocale } from "next-intl";
 
-type NavLink = { key: string; href: string; hasDesc?: boolean };
+type NavLink = { key: string; href: string; hasDesc?: boolean; isRoute?: boolean };
 type NavSection = { titleKey: string; links: NavLink[] };
 
 const navSections: NavSection[] = [
@@ -13,7 +12,7 @@ const navSections: NavSection[] = [
     titleKey: "main",
     links: [
       { key: "home", href: "#home" },
-      { key: "news", href: "#news" },
+      { key: "news", href: "/news", isRoute: true },
       { key: "mediaCenter", href: "#media" },
       { key: "library", href: "#library" },
     ],
@@ -53,10 +52,13 @@ export default function Navbar({ logoTitle, logoSubtitle }: { logoTitle: string;
     const next = locale === "ar" ? "en" : "ar";
     router.replace(pathname, { locale: next });
   };
+
   const [activeSection, setActiveSection] = useState("home");
   const [scrolled, setScrolled] = useState(false);
+  const isHome = pathname === "/";
 
   useEffect(() => {
+    if (!isHome) return;
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
       const sections = ["home", "news", "goals", "director", "secretary", "high-council"];
@@ -69,13 +71,25 @@ export default function Navbar({ logoTitle, logoSubtitle }: { logoTitle: string;
       }
     };
     window.addEventListener("scroll", handleScroll);
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isHome]);
 
-  const scrollTo = (href: string) => {
-    const id = href.replace("#", "");
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+  // التعامل مع أي ضغطة على رابط بالـ navbar: route حقيقي، أو scroll بنفس الصفحة، أو scroll بعد التنقل للـ Home
+  const handleNavClick = (link: NavLink) => {
+    if (link.isRoute) {
+      router.push(link.href);
+      return;
+    }
+
+    const id = link.href.replace("#", "");
+
+    if (isHome) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    } else {
+      router.push(`/#${id}`);
+    }
   };
 
   return (
@@ -119,11 +133,12 @@ export default function Navbar({ logoTitle, logoSubtitle }: { logoTitle: string;
                 <div className="w-full rounded-2xl border border-white/10 bg-[#050816]/97 backdrop-blur-xl shadow-2xl shadow-black/50 overflow-hidden">
                   <div className="p-2 flex flex-col gap-1">
                     {section.links.map((link) => {
-                      const isActive = activeSection === link.href.replace("#", "");
+                      const id = link.href.replace("#", "").replace("/", "");
+                      const isActive = isHome && activeSection === id;
                       return (
                         <button
                           key={link.key}
-                          onClick={() => scrollTo(link.href)}
+                          onClick={() => handleNavClick(link)}
                           className={`w-full text-left px-4 py-3 rounded-xl text-sm transition-all duration-200 border ${
                             isActive
                               ? "text-blue-300 bg-blue-500/15 border-blue-500/30"
