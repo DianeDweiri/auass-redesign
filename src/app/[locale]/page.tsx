@@ -42,6 +42,22 @@ export default async function Home({
         </div>
       </section>
 
+      <section className="px-6 py-16 max-w-4xl mx-auto">
+        <div className="relative rounded-2xl overflow-hidden p-[2px]" style={{background: "linear-gradient(135deg, #b8860b, #ffd700, #b8860b, #daa520)"}}>
+          <div className="rounded-2xl overflow-hidden shadow-[0_0_40px_rgba(218,165,32,0.4)]">
+            <div className="relative w-full" style={{paddingBottom: "56.25%"}}>
+              <iframe
+                src="https://www.youtube.com/embed/QbQRKebeAzE"
+                title="AUASS Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="absolute top-0 left-0 w-full h-full"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="structure" className="px-6 py-24 max-w-6xl mx-auto">
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">{tNav("structure")}</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
