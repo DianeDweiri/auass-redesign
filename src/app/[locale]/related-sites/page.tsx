@@ -1,3 +1,5 @@
+export const metadata = { title: "مواقع ذات صلة | Related Sites" };
+
 export default async function RelatedSitesPage({
   params,
 }: {

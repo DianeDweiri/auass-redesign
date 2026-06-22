@@ -1,3 +1,5 @@
+export const metadata = { title: "طلب الانتساب | Affiliation Request" };
+
 export default async function AffiliationPage({
   params,
 }: {

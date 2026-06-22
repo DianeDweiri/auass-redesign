@@ -1,5 +1,7 @@
 import { getAllConferences } from "@/lib/conferences";
 
+export const metadata = { title: "مؤتمرات علمية | Conferences" };
+
 export default async function ConferencesPage({
   params,
 }: {

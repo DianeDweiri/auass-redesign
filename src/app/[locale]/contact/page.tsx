@@ -1,5 +1,7 @@
 import { Mail, Phone, MapPin, Link as LinkIcon } from "lucide-react";
 
+export const metadata = { title: "اتصل بنا | Contact Us" };
+
 export default async function ContactPage({
   params,
 }: {

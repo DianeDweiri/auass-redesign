@@ -1,5 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
+export const metadata = { title: "المركز الإعلامي | Media Center" };
+
 export default async function MediaCenterPage({
   params,
 }: {

@@ -1,4 +1,17 @@
 import "../globals.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: {
+    default: "الاتحاد العربي لعلوم الفضاء والفلك | AUASS",
+    template: "%s | AUASS",
+  },
+  description: "الاتحاد العربي لعلوم الفضاء والفلك - منصة علمية مخصصة لتطوير علم الفلك وأبحاث الفضاء والتعاون في العالم العربي.",
+  icons: {
+    icon: "/favicon.png",
+    apple: "/favicon.png",
+  },
+};
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";

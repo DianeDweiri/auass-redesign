@@ -4,6 +4,8 @@ import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useParams } from "next/navigation";
 
+export const metadata = { title: "نموذج الانتساب | Application Form" };
+
 export default function ApplyPage() {
   const params = useParams();
   const locale = params.locale as string;

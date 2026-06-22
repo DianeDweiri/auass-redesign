@@ -1,3 +1,5 @@
+export const metadata = { title: "المكتبة | Library" };
+
 export default async function LibraryPage({
   params,
 }: {

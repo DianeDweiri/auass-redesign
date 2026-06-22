@@ -1,5 +1,7 @@
 import { getEventsByType, type EventType } from "@/lib/events";
 
+export const metadata = { title: "فعاليات | Events" };
+
 export default async function EventsPage({
   params,
   searchParams,

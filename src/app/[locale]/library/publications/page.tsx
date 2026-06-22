@@ -1,5 +1,7 @@
 import { getAllPublications } from "@/lib/publications";
 
+export const metadata = { title: "إصدارات الاتحاد | AUASS Publications" };
+
 export default async function PublicationsPage({
   params,
 }: {

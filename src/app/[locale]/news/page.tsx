@@ -1,6 +1,8 @@
 import { getLatestNews } from "@/lib/news";
 import { getTranslations } from "next-intl/server";
 
+export const metadata = { title: "أخبار | News" };
+
 export default async function NewsPage({
   params,
 }: {
