@@ -57,6 +57,13 @@ export default async function LocaleLayout({
             }
           />
           {children}
+          <footer className="border-t border-white/10 mt-20 py-8 px-6 text-center">
+            <p className="text-xs text-gray-500 mb-3">© 2025 Arab Union for Astronomy & Space Sciences — الاتحاد العربي لعلوم الفضاء والفلك</p>
+            <div className="flex justify-center gap-6 text-xs text-gray-500">
+              <a href={"/" + locale + "/terms"} className="hover:text-blue-400 transition-colors">الشروط والأحكام | Terms</a>
+              <a href={"/" + locale + "/privacy"} className="hover:text-blue-400 transition-colors">سياسة الخصوصية | Privacy</a>
+            </div>
+          </footer>
         </NextIntlClientProvider>
       </body>
     </html>
