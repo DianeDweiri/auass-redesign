@@ -50,6 +50,18 @@ export default async function RelatedSitesPage({
       url: "https://awroad.net/",
       image: "/RegionalOffice.png",
     },
+    {
+      name_ar: "منصة أوريونز",
+      name_en: "Orion's Platform",
+      url: "https://orion-s.space/",
+      image: "/orions-sticker-dark.svg",
+    },
+    {
+      name_ar: "الجمعية الجغرافية الاردنية",
+      name_en: "The Jordanian Geographical Society",
+      url: "https://jgs-jo.com/",
+      image: "/JGS.jpg",
+    },
   ];
 
   return (

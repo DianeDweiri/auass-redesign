@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import MoonOrbit from "@/components/MoonOrbit";
 import { getLatestNews } from "@/lib/news";
 import AstroAssistant from "@/components/AstroAssistant";
 
@@ -37,6 +38,7 @@ export default async function Home({
     <main className="scroll-smooth">
       <section id="home" className="min-h-screen flex items-center justify-center px-6">
         <div className="text-center max-w-3xl">
+          <MoonOrbit />
           <h1 className="text-4xl md:text-6xl font-bold leading-tight">{tHero("title")}</h1>
           <p className="mt-6 text-gray-300 text-lg">{tHero("subtitle")}</p>
         </div>

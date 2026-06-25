@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="300" height="160">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffbe8"/>
+      <stop offset="50%" stop-color="#e8c060" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#e8c060" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="tinyblur" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+  </defs>
+
+  <!-- 3 Belt Stars diagonal -->
+  <circle cx="100" cy="52" r="20" fill="url(#glow)" filter="url(#blur)"/>
+  <circle cx="150" cy="44" r="24" fill="url(#glow)" filter="url(#blur)"/>
+  <circle cx="200" cy="36" r="20" fill="url(#glow)" filter="url(#blur)"/>
+
+  <circle cx="100" cy="52" r="4.5" fill="white" filter="url(#tinyblur)"/>
+  <circle cx="100" cy="52" r="3" fill="white"/>
+
+  <circle cx="150" cy="44" r="5.5" fill="white" filter="url(#tinyblur)"/>
+  <circle cx="150" cy="44" r="4" fill="white"/>
+
+  <circle cx="200" cy="36" r="4.5" fill="white" filter="url(#tinyblur)"/>
+  <circle cx="200" cy="36" r="3" fill="white"/>
+
+  <!-- Name -->
+  <text
+    x="150" y="100"
+    text-anchor="middle"
+    font-family="Georgia, serif"
+    font-size="46"
+    font-weight="600"
+    letter-spacing="3"
+    fill="white"
+  >Orion's</text>
+
+  <!-- Divider -->
+  <line x1="90" y1="113" x2="210" y2="113" stroke="#e8c060" stroke-width="0.8" opacity="0.8"/>
+
+  <!-- Tagline -->
+  <text
+    x="150" y="132"
+    text-anchor="middle"
+    font-family="'Courier New', monospace"
+    font-size="10"
+    letter-spacing="3.5"
+    fill="#e8c060"
+  >follow the belt</text>
+
+</svg>
