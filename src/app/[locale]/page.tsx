@@ -1,8 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { getLatestNews } from "@/lib/news";
 import AstroAssistant from "@/components/AstroAssistant";
-import Starfield from "@/components/Starfield";
-import Astrolabe from "@/components/Astrolabe";
+import HeroStage from "@/components/HeroStage";
 import SkyToday from "@/components/SkyToday";
 
 export default async function Home({
@@ -28,6 +27,19 @@ export default async function Home({
   ];
 
   const newsItems = await getLatestNews(3);
+  // Add union photos here after putting them in public/gallery/
+  const gallery: { img: string; title: string }[] = [
+    // { img: "/gallery/1.jpg", title: "AUASS" },
+  ];
+  const heroSlides = [
+    ...(await getLatestNews(8))
+      .filter((n) => n.image_url)
+      .map((n) => ({
+        img: n.image_url as string,
+        title: (locale === "ar" ? n.title_ar : n.title_en) ?? "",
+      })),
+    ...gallery,
+  ];
   const goalsItems = tGoals.raw("items") as { title: string; desc: string }[];
   const councilMembers = tCouncil.raw("members") as {
     name: string;
@@ -38,16 +50,14 @@ export default async function Home({
 
   return (
     <main className="scroll-smooth">
-      <section id="home" className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
-        <Starfield />
-        <Astrolabe />
+      <HeroStage slides={heroSlides} locale={locale}>
         <div className="relative z-10 text-center max-w-3xl">
           <h1 className="text-4xl md:text-6xl font-bold leading-tight">{tHero("title")}</h1>
           <div className="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
           <p className="mt-6 text-gray-300 text-lg">{tHero("subtitle")}</p>
           <SkyToday locale={locale} />
         </div>
-      </section>
+      </HeroStage>
 
       <section className="px-6 py-16 max-w-4xl mx-auto">
         <div className="relative rounded-2xl overflow-hidden p-[2px]" style={{background: "linear-gradient(135deg, #b8860b, #ffd700, #b8860b, #daa520)"}}>
