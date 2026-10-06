@@ -3,8 +3,8 @@ import Starfield from "./Starfield";
 import StructureNav from "./StructureNav";
 
 export default function PageShell({
-  locale, eyebrow, title, children,
-}: { locale: string; eyebrow: string; title: string; children: ReactNode }) {
+  locale, eyebrow, title, children, showNav = true,
+}: { locale: string; eyebrow: string; title: string; children: ReactNode; showNav?: boolean }) {
   return (
     <main>
       <section className="relative overflow-hidden px-6 pt-28 pb-14 text-center">
@@ -15,7 +15,7 @@ export default function PageShell({
           <div className="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
         </div>
       </section>
-      <StructureNav locale={locale} />
+      {showNav && <StructureNav locale={locale} />}
       <div className="px-4 sm:px-6 py-12 pb-24 max-w-4xl mx-auto">{children}</div>
     </main>
   );

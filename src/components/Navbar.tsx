@@ -41,6 +41,7 @@ const navSections: NavSection[] = [
     titleKey: "actions",
     links: [
       { key: "affiliation", href: "/affiliation", isRoute: true },
+      { key: "payments", href: "/payments", isRoute: true },
       { key: "contact", href: "/contact", isRoute: true },
     ],
   },
