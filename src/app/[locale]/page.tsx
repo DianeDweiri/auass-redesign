@@ -1,7 +1,9 @@
 import { getTranslations } from "next-intl/server";
-import MoonOrbit from "@/components/MoonOrbit";
 import { getLatestNews } from "@/lib/news";
 import AstroAssistant from "@/components/AstroAssistant";
+import Starfield from "@/components/Starfield";
+import Astrolabe from "@/components/Astrolabe";
+import SkyToday from "@/components/SkyToday";
 
 export default async function Home({
   params,
@@ -36,11 +38,14 @@ export default async function Home({
 
   return (
     <main className="scroll-smooth">
-      <section id="home" className="min-h-screen flex items-center justify-center px-6">
-        <div className="text-center max-w-3xl">
-          <MoonOrbit />
+      <section id="home" className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
+        <Starfield />
+        <Astrolabe />
+        <div className="relative z-10 text-center max-w-3xl">
           <h1 className="text-4xl md:text-6xl font-bold leading-tight">{tHero("title")}</h1>
+          <div className="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
           <p className="mt-6 text-gray-300 text-lg">{tHero("subtitle")}</p>
+          <SkyToday locale={locale} />
         </div>
       </section>
 
