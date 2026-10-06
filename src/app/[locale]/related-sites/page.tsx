@@ -62,6 +62,24 @@ export default async function RelatedSitesPage({
       url: "https://jgs-jo.com/",
       image: "/JGS.jpg",
     },
+    {
+      name_ar: "لومينود - الذكاء الاصطناعي في الفضاء والفلك",
+      name_en: "Luminode - AI in Space & Astronomy",
+      url: "https://www.luminodejo.com/",
+      image: "/related/lumino.png",
+    },
+    {
+      name_ar: "الجمعية الأردنية للشهب والنيازك",
+      name_en: "Jordanian Society for Meteors and Meteorites (JOSMM)",
+      url: "https://josmm.org/en",
+      image: "/related/josmm.png",
+    },
+    {
+      name_ar: "AW-ROAD",
+      name_en: "AW-ROAD",
+      url: "https://www.awroad.com/en",
+      image: "/related/awroad.png",
+    },
   ];
 
   return (

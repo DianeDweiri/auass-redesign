@@ -19,7 +19,10 @@
     "astroInfo": "Astronomical Information",
     "relatedSites": "Related Sites",
     "affiliation": "Affiliation Request",
-    "contact": "Contact Us"
+    "contact": "Contact Us",
+    "about": "About the Union",
+    "articles": "Articles",
+    "activities": "Union Activities"
   },
   "hero": {
     "title": "Arab Union for Astronomy & Space Sciences",

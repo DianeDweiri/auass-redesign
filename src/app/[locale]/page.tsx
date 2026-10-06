@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { getLatestNews } from "@/lib/news";
 import AstroAssistant from "@/components/AstroAssistant";
+import { getLatestArticles } from "@/lib/articles";
+import { getEventsByType } from "@/lib/events";
 import HeroStage from "@/components/HeroStage";
 import SkyToday from "@/components/SkyToday";
 
@@ -20,13 +22,15 @@ export default async function Home({
   const tNews = await getTranslations({ locale, namespace: "news" });
 
   const structureItems = [
-    { href: "#goals", labelKey: "goals", descKey: "goalsDesc" },
-    { href: "#director", labelKey: "director", descKey: "directorDesc" },
-    { href: "#secretary", labelKey: "secretary", descKey: "secretaryDesc" },
-    { href: "#high-council", labelKey: "highCouncil", descKey: "highCouncilDesc" },
+    { href: `/${locale}/structure/goals`, labelKey: "goals", descKey: "goalsDesc" },
+    { href: `/${locale}/structure/president`, labelKey: "director", descKey: "directorDesc" },
+    { href: `/${locale}/structure/secretary`, labelKey: "secretary", descKey: "secretaryDesc" },
+    { href: `/${locale}/structure/high-council`, labelKey: "highCouncil", descKey: "highCouncilDesc" },
   ];
 
   const newsItems = await getLatestNews(3);
+  const latestArticles = await getLatestArticles(3);
+  const latestActivities = (await getEventsByType("activity")).slice(0, 3);
   // Add union photos here after putting them in public/gallery/
   const gallery: { img: string; title: string }[] = [
     // { img: "/gallery/1.jpg", title: "AUASS" },
@@ -75,6 +79,8 @@ export default async function Home({
         </div>
       </section>
 
+      <section className="px-6 py-20 max-w-3xl mx-auto text-center"><h2 className="text-2xl md:text-3xl font-bold">{locale === "ar" ? "عن الاتحاد" : "About the Union"}</h2><div className="mx-auto mt-4 h-px w-16 bg-gradient-to-r from-transparent via-amber-400 to-transparent" /><p className="mt-6 text-gray-300 leading-loose">{locale === "ar" ? "هيئة فلكية فضائية مقرها عمّان، تأسست عام 1998، وتضم العلماء والباحثين والهواة العرب في علوم الفضاء والفلك." : "An astronomy and space body based in Amman, founded in 1998, uniting Arab scientists, researchers and amateurs in astronomy and space science."}</p><a href={`/${locale}/about`} className="inline-block mt-6 px-6 py-2.5 rounded-full border border-amber-400/40 text-amber-300 hover:bg-amber-400/10 transition-colors">{locale === "ar" ? "اقرأ المزيد" : "Read more"}</a></section>
+
       <section id="structure" className="px-6 py-24 max-w-6xl mx-auto">
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">{tNav("structure")}</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -90,12 +96,6 @@ export default async function Home({
             </a>
           ))}
         </div>
-      </section>
-
-      <section id="astro" className="px-6 py-20 max-w-4xl mx-auto scroll-mt-20">
-        <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">{locale === "ar" ? "معلومات فلكية" : "Astronomical Information"}</h2>
-        <p className="text-center text-gray-400 mb-10">{locale === "ar" ? "اسأل مساعدنا الفلكي الذكي عن أي معلومة أو تطبيق فلكي." : "Ask our AI astronomy assistant about any topic or app."}</p>
-        <AstroAssistant locale={locale} />
       </section>
 
       <section id="news" className="px-6 py-20 max-w-6xl mx-auto">
@@ -132,82 +132,71 @@ export default async function Home({
         )}
       </section>
 
-      <section id="director" className="px-6 py-24 max-w-5xl mx-auto scroll-mt-20">
-        <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">{tDirector("title")}</h2>
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-8 md:p-10">
-          <div className="flex justify-center mb-6">
-            <div className="p-[4px] rounded-full bg-gradient-to-r from-amber-500 via-orange-400 to-yellow-500">
-              <div className="bg-white p-1 rounded-full">
-                <img src="/AUASSDierctor.jpg" alt={tDirector("name")} className="w-32 h-32 rounded-full object-cover" />
-              </div>
-            </div>
-          </div>
-          <h3 className="text-xl font-semibold text-center">{tDirector("name")}</h3>
-          <p className="text-center text-amber-400 mt-2">{tDirector("role")}</p>
-          <p className="text-center text-gray-400 mt-2 mb-8">{tDirector("sub")}</p>
-          <p className="text-gray-300 leading-relaxed whitespace-pre-line">{tDirector("message")}</p>
-          <div className="mt-10 pt-6 border-t border-white/10 text-center">
-            <h4 className="font-semibold">{tDirector("name")}</h4>
-            <p className="text-amber-400 mt-2">{tDirector("role")}</p>
-          </div>
+      <section id="activities" className="px-6 py-20 max-w-6xl mx-auto">
+        <div className="flex items-center justify-between mb-10">
+          <h2 className="text-2xl md:text-3xl font-bold">{locale === "ar" ? "نشاطات الاتحاد" : "Union Activities"}</h2>
+          <a href={`/${locale}/media-center/events?type=activity`} className="text-sm text-amber-300 hover:text-amber-200 transition-colors">
+            {locale === "ar" ? "عرض الكل ←" : "See all →"}
+          </a>
         </div>
+        {latestActivities.length === 0 ? (
+          <p className="text-gray-500">{locale === "ar" ? "لا توجد نشاطات حاليًا." : "No activities yet."}</p>
+        ) : (
+          <div className="grid md:grid-cols-3 gap-6">
+            {latestActivities.map((e) => {
+              const title = locale === "ar" ? e.title_ar : e.title_en;
+              const summary = locale === "ar" ? e.summary_ar : e.summary_en;
+              return (
+                <a key={e.id} href={`/${locale}/media-center/events?type=activity`} className="rounded-2xl border border-white/10 bg-white/[0.04] overflow-hidden transition-all hover:border-amber-400/40 hover:-translate-y-1">
+                  {e.image_url && <img src={e.image_url} alt={title} className="w-full h-40 object-cover" />}
+                  <div className="p-6">
+                    {e.event_date && (
+                      <p className="text-xs text-amber-300/80 mb-2">
+                        {new Date(e.event_date).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-US", { year: "numeric", month: "long", day: "numeric" })}
+                      </p>
+                    )}
+                    <h3 className="text-lg font-semibold mb-2">{title}</h3>
+                    {summary && <p className="text-sm text-gray-300 line-clamp-3">{summary}</p>}
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        )}
       </section>
 
-      <section id="secretary" className="px-6 py-24 max-w-5xl mx-auto scroll-mt-20">
-        <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">{tSecretary("title")}</h2>
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-8 md:p-10">
-          <div className="flex justify-center mb-6">
-            <div className="p-[4px] rounded-full bg-gradient-to-r from-blue-500 via-cyan-400 to-blue-500">
-              <div className="bg-white p-1 rounded-full">
-                <img src="/awnikasawneh.png" alt={tSecretary("name")} className="w-32 h-32 rounded-full object-cover" />
-              </div>
-            </div>
+      <section id="articles" className="px-6 py-20 max-w-6xl mx-auto">
+        <div className="flex items-center justify-between mb-10">
+          <h2 className="text-2xl md:text-3xl font-bold">{locale === "ar" ? "أحدث المقالات" : "Latest Articles"}</h2>
+          <a href={`/${locale}/articles`} className="text-sm text-amber-300 hover:text-amber-200 transition-colors">
+            {locale === "ar" ? "عرض الكل ←" : "See all →"}
+          </a>
+        </div>
+        {latestArticles.length === 0 ? (
+          <p className="text-gray-500">{locale === "ar" ? "لا توجد مقالات حاليًا." : "No articles yet."}</p>
+        ) : (
+          <div className="grid md:grid-cols-3 gap-6">
+            {latestArticles.map((a) => {
+              const title = (locale === "ar" ? a.title_ar : a.title_en) || a.title_ar;
+              const body = (locale === "ar" ? a.content_ar : a.content_en) || a.content_ar || "";
+              return (
+                <a key={a.id} href={`/${locale}/articles/${a.id}`} className="rounded-2xl border border-white/10 bg-white/[0.04] overflow-hidden transition-all hover:border-amber-400/40 hover:-translate-y-1">
+                  {a.image_url && <img src={a.image_url} alt={title} className="w-full h-40 object-cover" />}
+                  <div className="p-6">
+                    <h3 className="text-lg font-semibold mb-2">{title}</h3>
+                    <p className="text-sm text-gray-300 line-clamp-3">{body}</p>
+                  </div>
+                </a>
+              );
+            })}
           </div>
-          <h3 className="text-xl font-semibold text-center">{tSecretary("name")}</h3>
-          <p className="text-center text-blue-400 mt-2">{tSecretary("role")}</p>
-          <p className="text-center text-gray-300 mt-4 mb-8">{tSecretary("sub")}</p>
-          <p className="text-gray-300 leading-relaxed whitespace-pre-line">{tSecretary("message")}</p>
-        </div>
+        )}
       </section>
 
-      <section id="goals" className="px-6 py-24 max-w-6xl mx-auto scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">{tGoals("title")}</h2>
-        <p className="text-center text-gray-300 max-w-4xl mx-auto mb-12">{tGoals("subtitle")}</p>
-        <div className="grid md:grid-cols-2 gap-6">
-          {goalsItems.map((item, i) => (
-            <div
-              key={i}
-              className="p-6 rounded-xl border border-white/10 bg-white/5 hover:bg-blue-500/10 hover:border-blue-500/30 hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] transition-all duration-200"
-            >
-              <h3 className="font-semibold mb-2">{item.title}</h3>
-              <p className="text-gray-300">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="high-council" className="px-6 py-24 max-w-7xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">{tCouncil("title")}</h2>
-        <p className="text-center text-gray-400 mb-12">{tCouncil("subtitle")}</p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {councilMembers.map((member, index) => (
-            <div
-              key={index}
-              className="p-4 rounded-xl border border-white/10 bg-white/5 hover:bg-blue-500/10 hover:border-blue-500/30 hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] transition-all duration-200"
-            >
-              <div className="flex justify-center mb-3">
-                {member.image ? (
-                  <img src={member.image} alt={member.name} className="w-16 h-16 rounded-full object-cover border-2 border-blue-400/40" />
-                ) : (
-                  <div className="w-16 h-16 rounded-full border border-white/20 bg-white/5" />
-                )}
-              </div>
-              <h3 className="text-sm font-semibold text-center">{member.name}</h3>
-              <p className="text-xs text-blue-400 text-center mt-2">{member.role}</p>
-              {member.email && <p className="text-xs text-gray-400 text-center mt-2 break-all">{member.email}</p>}
-            </div>
-          ))}
-        </div>
+      <section id="astro" className="px-6 py-20 max-w-4xl mx-auto scroll-mt-20">
+        <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">{locale === "ar" ? "معلومات فلكية" : "Astronomical Information"}</h2>
+        <p className="text-center text-gray-400 mb-10">{locale === "ar" ? "اسأل مساعدنا الفلكي الذكي عن أي معلومة أو تطبيق فلكي." : "Ask our AI astronomy assistant about any topic or app."}</p>
+        <AstroAssistant locale={locale} />
       </section>
     </main>
   );

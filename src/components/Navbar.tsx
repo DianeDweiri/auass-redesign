@@ -16,15 +16,18 @@ const navSections: NavSection[] = [
       { key: "news", href: "/news", isRoute: true },
       { key: "mediaCenter", href: "/media-center", isRoute: true },
       { key: "library", href: "/library", isRoute: true },
+      { key: "articles", href: "/articles", isRoute: true },
+      { key: "activities", href: "/media-center/events?type=activity", isRoute: true },
     ],
   },
   {
     titleKey: "structure",
     links: [
-      { key: "goals", href: "#goals", hasDesc: true },
-      { key: "director", href: "#director", hasDesc: true },
-      { key: "secretary", href: "#secretary", hasDesc: true },
-      { key: "highCouncil", href: "#high-council", hasDesc: true },
+      { key: "about", href: "/about", isRoute: true },
+      { key: "goals", href: "/structure/goals", isRoute: true, hasDesc: true },
+      { key: "director", href: "/structure/president", isRoute: true, hasDesc: true },
+      { key: "secretary", href: "/structure/secretary", isRoute: true, hasDesc: true },
+      { key: "highCouncil", href: "/structure/high-council", isRoute: true, hasDesc: true },
     ],
   },
   {

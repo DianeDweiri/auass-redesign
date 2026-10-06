@@ -97,7 +97,7 @@ export default function HeroStage({
     <section
       id="home"
       ref={root}
-      className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden select-none"
+      className="relative min-h-screen flex items-center justify-center px-6 pb-64 overflow-hidden select-none"
       style={{ touchAction: "pan-y" }}
     >
       <Starfield />
@@ -106,14 +106,14 @@ export default function HeroStage({
         <div
           dir="ltr"
           aria-hidden
-          className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-72 md:h-[26rem] overflow-hidden pointer-events-none opacity-45"
+          className="absolute inset-x-0 bottom-24 h-28 md:h-40 overflow-hidden pointer-events-none opacity-90"
           style={{ maskImage: mask, WebkitMaskImage: mask }}
         >
           <div ref={strip} className="flex h-full will-change-transform" style={{ gap: GAP }}>
             {Array.from({ length: reps * n }, (_, i) => (
               <div
                 key={i}
-                className="h-full shrink-0 w-48 md:w-72 rounded-2xl overflow-hidden border border-amber-400/20"
+                className="h-full shrink-0 w-40 md:w-60 rounded-2xl overflow-hidden border border-amber-400/20"
               >
                 <img
                   src={slides[i % n].img}
@@ -138,7 +138,7 @@ export default function HeroStage({
       <svg
         viewBox="0 0 400 400"
         aria-hidden
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(95vw,85vh,760px)] opacity-30 pointer-events-none"
+        className="absolute left-1/2 top-[calc(50%-8rem)] -translate-x-1/2 -translate-y-1/2 w-[min(95vw,75vh,760px)] opacity-30 pointer-events-none"
         fill="none"
         stroke={GOLD}
       >

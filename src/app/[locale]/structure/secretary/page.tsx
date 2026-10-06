@@ -1,0 +1,23 @@
+import { getTranslations } from "next-intl/server";
+import PageShell from "@/components/PageShell";
+import Letter from "@/components/Letter";
+import { secretary } from "@/content/union";
+
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const ar = locale === "ar";
+  const t = await getTranslations({ locale, namespace: "secretary" });
+  const c = secretary[ar ? "ar" : "en"];
+  return (
+    <PageShell locale={locale} eyebrow={ar ? "الهيكل التنظيمي" : "Organizational Structure"} title={ar ? "الأمين العام" : "Secretary General"}>
+      <Letter
+        image="/awnikasawneh.png"
+        name={t("name")}
+        role={t.has("role") ? t("role") : undefined}
+        sub={t.has("sub") ? t("sub") : undefined}
+        paragraphs={c.paragraphs}
+        signoff={c.signoff}
+      />
+    </PageShell>
+  );
+}
