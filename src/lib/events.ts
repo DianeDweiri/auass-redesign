@@ -29,3 +29,12 @@ export async function getEventsByType(type: EventType): Promise<EventRow[]> {
   }
   return data ?? [];
 }
+
+export async function getEvent(id: string): Promise<EventRow | null> {
+  const { data, error } = await supabase.from("events").select("*").eq("id", id).maybeSingle();
+  if (error) {
+    console.error("Error fetching event:", error.message);
+    return null;
+  }
+  return data;
+}

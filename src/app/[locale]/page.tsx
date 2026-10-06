@@ -1,6 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import { getLatestNews } from "@/lib/news";
 import AstroAssistant from "@/components/AstroAssistant";
+import ContentCard from "@/components/ContentCard";
+import { excerpt } from "@/components/RichText";
+import { fmtDate } from "@/lib/format";
 import { getLatestArticles } from "@/lib/articles";
 import { getEventsByType } from "@/lib/events";
 import HeroStage from "@/components/HeroStage";
@@ -101,33 +104,25 @@ export default async function Home({
       <section id="news" className="px-6 py-20 max-w-6xl mx-auto">
         <div className="flex items-center justify-between mb-10">
           <h2 className="text-2xl md:text-3xl font-bold">{tNews("title")}</h2>
-          <a href={`/${locale}/news`} className="text-sm text-blue-400 hover:text-blue-300 transition-colors">
+          <a href={`/${locale}/news`} className="text-sm text-amber-300 hover:text-amber-200 transition-colors">
             {locale === "ar" ? "عرض الكل ←" : "See all →"}
           </a>
         </div>
-
         {newsItems.length === 0 ? (
           <p className="text-gray-500">{locale === "ar" ? "لا توجد أخبار حاليًا." : "No news available yet."}</p>
         ) : (
           <div className="grid md:grid-cols-3 gap-6">
-            {newsItems.map((item) => {
-              const title = locale === "ar" ? item.title_ar : item.title_en;
-              const content = locale === "ar" ? item.content_ar : item.content_en;
-              return (
-                <div
-                  key={item.id}
-                  className="rounded-xl border border-white/10 bg-white/5 hover:bg-blue-500/10 hover:border-blue-500/30 hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] transition-all duration-200 overflow-hidden"
-                >
-                  {item.image_url && (
-                    <img src={item.image_url} alt={title} className="w-full h-40 object-cover" />
-                  )}
-                  <div className="p-6">
-                    <h3 className="text-lg font-semibold mb-3">{title}</h3>
-                    <p className="text-sm text-gray-300 line-clamp-3">{content}</p>
-                  </div>
-                </div>
-              );
-            })}
+            {newsItems.map((item) => (
+              <ContentCard
+                key={item.id}
+                ar={locale === "ar"}
+                href={`/${locale}/news/${item.id}`}
+                image={item.image_url}
+                title={(locale === "ar" ? item.title_ar : item.title_en) || item.title_ar}
+                date={fmtDate(item.created_at, locale)}
+                text={excerpt(locale === "ar" ? item.content_ar : item.content_en) || excerpt(item.content_ar)}
+              />
+            ))}
           </div>
         )}
       </section>
@@ -143,24 +138,17 @@ export default async function Home({
           <p className="text-gray-500">{locale === "ar" ? "لا توجد نشاطات حاليًا." : "No activities yet."}</p>
         ) : (
           <div className="grid md:grid-cols-3 gap-6">
-            {latestActivities.map((e) => {
-              const title = locale === "ar" ? e.title_ar : e.title_en;
-              const summary = locale === "ar" ? e.summary_ar : e.summary_en;
-              return (
-                <a key={e.id} href={`/${locale}/media-center/events?type=activity`} className="rounded-2xl border border-white/10 bg-white/[0.04] overflow-hidden transition-all hover:border-amber-400/40 hover:-translate-y-1">
-                  {e.image_url && <img src={e.image_url} alt={title} className="w-full h-40 object-cover" />}
-                  <div className="p-6">
-                    {e.event_date && (
-                      <p className="text-xs text-amber-300/80 mb-2">
-                        {new Date(e.event_date).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-US", { year: "numeric", month: "long", day: "numeric" })}
-                      </p>
-                    )}
-                    <h3 className="text-lg font-semibold mb-2">{title}</h3>
-                    {summary && <p className="text-sm text-gray-300 line-clamp-3">{summary}</p>}
-                  </div>
-                </a>
-              );
-            })}
+            {latestActivities.map((e) => (
+              <ContentCard
+                key={e.id}
+                ar={locale === "ar"}
+                href={`/${locale}/media-center/events/${e.id}`}
+                image={e.image_url}
+                title={(locale === "ar" ? e.title_ar : e.title_en) || e.title_ar}
+                date={fmtDate(e.event_date, locale)}
+                text={(locale === "ar" ? e.summary_ar : e.summary_en) || excerpt(locale === "ar" ? e.content_ar : e.content_en)}
+              />
+            ))}
           </div>
         )}
       </section>
@@ -176,19 +164,17 @@ export default async function Home({
           <p className="text-gray-500">{locale === "ar" ? "لا توجد مقالات حاليًا." : "No articles yet."}</p>
         ) : (
           <div className="grid md:grid-cols-3 gap-6">
-            {latestArticles.map((a) => {
-              const title = (locale === "ar" ? a.title_ar : a.title_en) || a.title_ar;
-              const body = (locale === "ar" ? a.content_ar : a.content_en) || a.content_ar || "";
-              return (
-                <a key={a.id} href={`/${locale}/articles/${a.id}`} className="rounded-2xl border border-white/10 bg-white/[0.04] overflow-hidden transition-all hover:border-amber-400/40 hover:-translate-y-1">
-                  {a.image_url && <img src={a.image_url} alt={title} className="w-full h-40 object-cover" />}
-                  <div className="p-6">
-                    <h3 className="text-lg font-semibold mb-2">{title}</h3>
-                    <p className="text-sm text-gray-300 line-clamp-3">{body}</p>
-                  </div>
-                </a>
-              );
-            })}
+            {latestArticles.map((a) => (
+              <ContentCard
+                key={a.id}
+                ar={locale === "ar"}
+                href={`/${locale}/articles/${a.id}`}
+                image={a.image_url}
+                title={(locale === "ar" ? a.title_ar : a.title_en) || a.title_ar}
+                date={fmtDate(a.created_at, locale)}
+                text={excerpt(locale === "ar" ? a.content_ar : a.content_en) || excerpt(a.content_ar)}
+              />
+            ))}
           </div>
         )}
       </section>

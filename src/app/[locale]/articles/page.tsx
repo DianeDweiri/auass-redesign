@@ -1,42 +1,33 @@
 import { getLatestArticles } from "@/lib/articles";
+import ContentCard from "@/components/ContentCard";
+import { excerpt } from "@/components/RichText";
+import { fmtDate } from "@/lib/format";
 
 export const metadata = { title: "مقالات | Articles" };
 
 export default async function ArticlesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const ar = locale === "ar";
-  const articles = await getLatestArticles();
-
+  const items = await getLatestArticles();
   return (
-    <main className="px-6 py-24 max-w-6xl mx-auto min-h-screen">
-      <h1 className="text-3xl md:text-4xl font-bold text-center">{ar ? "المقالات" : "Articles"}</h1>
-      <div className="mx-auto mt-5 mb-14 h-px w-24 bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
-
-      {articles.length === 0 ? (
+    <main className="mx-auto min-h-screen max-w-6xl px-6 py-24">
+      <h1 className="text-center text-3xl font-bold md:text-4xl">{ar ? "المقالات" : "Articles"}</h1>
+      <div className="mx-auto mb-14 mt-5 h-px w-24 bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
+      {items.length === 0 ? (
         <p className="text-center text-gray-500">{ar ? "لا توجد مقالات حاليًا." : "No articles yet."}</p>
       ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {articles.map((a) => {
-            const title = (ar ? a.title_ar : a.title_en) || a.title_ar;
-            const body = (ar ? a.content_ar : a.content_en) || a.content_ar || "";
-            return (
-              <a
-                key={a.id}
-                href={`/${locale}/articles/${a.id}`}
-                className="group rounded-2xl border border-white/10 bg-white/[0.04] overflow-hidden transition-all hover:border-amber-400/40 hover:-translate-y-1"
-              >
-                {a.image_url && <img src={a.image_url} alt={title} className="w-full h-44 object-cover" />}
-                <div className="p-6">
-                  <p className="text-xs text-amber-300/80 mb-2">
-                    {new Date(a.created_at).toLocaleDateString(ar ? "ar-EG" : "en-US", { year: "numeric", month: "long", day: "numeric" })}
-                    {a.author ? ` · ${a.author}` : ""}
-                  </p>
-                  <h2 className="text-lg font-semibold mb-3 group-hover:text-amber-300 transition-colors">{title}</h2>
-                  <p className="text-sm text-gray-300 line-clamp-3 leading-relaxed">{body}</p>
-                </div>
-              </a>
-            );
-          })}
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((a) => (
+            <ContentCard
+              key={a.id}
+              ar={ar}
+              href={`/${locale}/articles/${a.id}`}
+              image={a.image_url}
+              title={(ar ? a.title_ar : a.title_en) || a.title_ar}
+              date={[fmtDate(a.created_at, locale), a.author].filter(Boolean).join(" · ")}
+              text={excerpt(ar ? a.content_ar : a.content_en) || excerpt(a.content_ar)}
+            />
+          ))}
         </div>
       )}
     </main>

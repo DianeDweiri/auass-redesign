@@ -1,0 +1,69 @@
+import { Fragment, type ReactNode } from "react";
+
+const TOKEN = /(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*|https?:\/\/[^\s<>()]+|[\w.+-]+@[\w-]+\.[\w.-]+)/g;
+const LINK = "text-amber-300 underline underline-offset-4 decoration-amber-300/40 hover:decoration-amber-300 break-words";
+const safe = (u: string) => (/^(https?:\/\/|mailto:)/i.test(u) ? u : null);
+
+function inline(text: string): ReactNode[] {
+  return text.split(TOKEN).map((p, i) => {
+    if (!p) return null;
+    let m = p.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (m) {
+      const h = safe(m[2]);
+      return h ? <a key={i} href={h} target="_blank" rel="noopener noreferrer" className={LINK}>{m[1]}</a> : <Fragment key={i}>{m[1]}</Fragment>;
+    }
+    m = p.match(/^\*\*([^*]+)\*\*$/);
+    if (m) return <strong key={i} className="font-semibold text-white">{m[1]}</strong>;
+    if (/^https?:\/\//i.test(p)) {
+      const tail = p.match(/[.,;:!?،]+$/)?.[0] ?? "";
+      const url = tail ? p.slice(0, -tail.length) : p;
+      return (
+        <Fragment key={i}>
+          <a href={url} target="_blank" rel="noopener noreferrer" dir="ltr" className={LINK}>{url}</a>{tail}
+        </Fragment>
+      );
+    }
+    if (/^[\w.+-]+@[\w-]+\.[\w.-]+$/.test(p)) {
+      return <a key={i} href={`mailto:${p}`} dir="ltr" className={LINK}>{p}</a>;
+    }
+    return <Fragment key={i}>{p}</Fragment>;
+  });
+}
+
+export default function RichText({ text, className = "" }: { text: string; className?: string }) {
+  const blocks = text.replace(/\r\n/g, "\n").trim().split(/\n{2,}/).filter(Boolean);
+  return (
+    <div className={`space-y-5 ${className}`}>
+      {blocks.map((b, i) => {
+        const lines = b.split("\n");
+        if (lines.every((l) => /^\s*[-•]\s+/.test(l))) {
+          return (
+            <ul key={i} className="list-disc ps-6 space-y-1.5 marker:text-amber-400">
+              {lines.map((l, j) => <li key={j}>{inline(l.replace(/^\s*[-•]\s+/, ""))}</li>)}
+            </ul>
+          );
+        }
+        return (
+          <p key={i}>
+            {lines.map((l, j) => (
+              <Fragment key={j}>{j > 0 && <br />}{inline(l)}</Fragment>
+            ))}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
+// plain-text preview for cards (strips links/bold so no raw markdown shows)
+export function excerpt(text: string | null | undefined, max = 170) {
+  if (!text) return "";
+  const t = text
+    .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1")
+    .replace(/\*\*/g, "")
+    .replace(/https?:\/\/\S+/g, "")
+    .replace(/^\s*[-•]\s+/gm, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return t.length > max ? t.slice(0, max).replace(/\s+\S*$/, "") + "…" : t;
+}
