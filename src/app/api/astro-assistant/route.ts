@@ -41,12 +41,13 @@ export async function POST(req: NextRequest) {
         Authorization: `Bearer ${process.env.GROK_API_KEY}`,
       },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: process.env.GROQ_MODEL ?? "openai/gpt-oss-120b",
+        reasoning_effort: "low",
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: question },
         ],
-        max_tokens: 500,
+        max_tokens: 1500,
       }),
     });
 
