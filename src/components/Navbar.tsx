@@ -18,6 +18,7 @@ const navSections: NavSection[] = [
       { key: "library", href: "/library", isRoute: true },
       { key: "articles", href: "/articles", isRoute: true },
       { key: "activities", href: "/media-center/events?type=activity", isRoute: true },
+      { key: "gallery", href: "/gallery", isRoute: true },
     ],
   },
   {

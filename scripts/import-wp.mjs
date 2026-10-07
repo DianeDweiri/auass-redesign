@@ -84,8 +84,10 @@ async function fetchGroup(g) {
     const r = await fetch(u, { headers: UA });
     if (!r.ok) break;
     const d = await r.json();
+    const tp = Number(r.headers.get("x-wp-totalpages") || 1);
+    if (page === 1) console.log("server total:", r.headers.get("x-wp-total"), "| pages:", tp);
     for (const p of d) if (classify(p.categories) === g && out.length < LIMIT[g]) out.push(p);
-    if (d.length < 100) break;
+    if (page >= tp) break;
   }
   return out;
 }
