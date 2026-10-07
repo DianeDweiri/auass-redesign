@@ -40,3 +40,18 @@ export async function getArticle(id: string): Promise<ArticleRow | null> {
   }
   return data;
 }
+
+export async function getArticlesPage(page: number, size = 12): Promise<{ items: ArticleRow[]; total: number }> {
+  const from = (page - 1) * size;
+  const { data, error, count } = await supabase
+    .from("articles")
+    .select("*", { count: "exact" })
+    .eq("published", true)
+    .order("created_at", { ascending: false })
+    .range(from, from + size - 1);
+  if (error) {
+    console.error("Error fetching articles page:", error.message);
+    return { items: [], total: 0 };
+  }
+  return { items: data ?? [], total: count ?? 0 };
+}

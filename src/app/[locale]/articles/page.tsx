@@ -1,14 +1,20 @@
-import { getLatestArticles } from "@/lib/articles";
+import { getArticlesPage } from "@/lib/articles";
 import ContentCard from "@/components/ContentCard";
+import Pagination from "@/components/Pagination";
 import { excerpt } from "@/components/RichText";
 import { fmtDate } from "@/lib/format";
 
 export const metadata = { title: "مقالات | Articles" };
+const SIZE = 12;
 
-export default async function ArticlesPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function ArticlesPage({
+  params, searchParams,
+}: { params: Promise<{ locale: string }>; searchParams: Promise<{ page?: string }> }) {
   const { locale } = await params;
+  const sp = await searchParams;
   const ar = locale === "ar";
-  const items = await getLatestArticles();
+  const page = Math.max(1, parseInt(sp.page ?? "1") || 1);
+  const { items, total } = await getArticlesPage(page, SIZE);
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-6 py-24">
       <h1 className="text-center text-3xl font-bold md:text-4xl">{ar ? "المقالات" : "Articles"}</h1>
@@ -30,6 +36,7 @@ export default async function ArticlesPage({ params }: { params: Promise<{ local
           ))}
         </div>
       )}
+      <Pagination page={page} total={total} size={SIZE} ar={ar} href={(p) => `/${locale}/articles?page=${p}`} />
     </main>
   );
 }

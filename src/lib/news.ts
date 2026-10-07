@@ -30,3 +30,17 @@ export async function getNewsItem(id: string): Promise<NewsRow | null> {
   }
   return data;
 }
+
+export async function getNewsPage(page: number, size = 12): Promise<{ items: NewsRow[]; total: number }> {
+  const from = (page - 1) * size;
+  const { data, error, count } = await supabase
+    .from("news")
+    .select("*", { count: "exact" })
+    .order("created_at", { ascending: false })
+    .range(from, from + size - 1);
+  if (error) {
+    console.error("Error fetching news page:", error.message);
+    return { items: [], total: 0 };
+  }
+  return { items: data ?? [], total: count ?? 0 };
+}

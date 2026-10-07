@@ -43,7 +43,7 @@ export default async function Home({
       .filter((n) => n.image_url)
       .map((n) => ({
         img: n.image_url as string,
-        title: (locale === "ar" ? n.title_ar : n.title_en) ?? "",
+        title: (locale === "ar" ? n.title_ar : n.title_en) || n.title_ar || "",
       })),
     ...gallery,
   ];
