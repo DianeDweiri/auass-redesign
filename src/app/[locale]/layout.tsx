@@ -1,3 +1,4 @@
+import { bodyFont, headingFont } from "@/lib/fonts";
 import "../globals.css";
 import type { Metadata } from "next";
 
@@ -30,7 +31,7 @@ export default async function LocaleLayout({
   const dir = locale === "ar" ? "rtl" : "ltr";
 
   return (
-    <html lang={locale} dir={dir}>
+    <html className={`${bodyFont.variable} ${headingFont.variable}`} lang={locale} dir={dir}>
       <body
         className="text-white"
         style={{

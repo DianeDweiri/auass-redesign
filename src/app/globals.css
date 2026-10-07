@@ -8,7 +8,7 @@
 body {
   background-color: var(--navy);
   color: #f8fafc;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
   background-image:
     radial-gradient(circle at 20% 20%, rgba(59,130,246,0.15), transparent 40%),
     radial-gradient(circle at 80% 30%, rgba(96,165,250,0.10), transparent 40%),
@@ -30,3 +30,8 @@ body {
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; } }
+
+h1, h2, h3, h4 { font-family: var(--font-heading), var(--font-body), system-ui, sans-serif; }
+
+/* letter-spacing disconnects Arabic letters, so switch it off for Arabic pages */
+html[lang="ar"] *, html[dir="rtl"] * { letter-spacing: normal !important; }
