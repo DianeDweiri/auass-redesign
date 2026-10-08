@@ -105,11 +105,11 @@
     ]
   },
   "director": {
-    "title": "AUASS President",
-    "name": "Prof. Hamid M.K. Al-Naimiy",
+    "title": "President of the Union",
+    "name": "Prof. Dr. Hamid Majul Al-Nuaimi",
     "role": "President of the Arab Union for Astronomy and Space Sciences",
-    "sub": "Director of the University of Sharjah • General Director of the Sharjah Academy for Space Science and Technology",
-    "message": "Twenty-five years after the establishment of the Arab Union for Astronomy and Space Sciences, AUASS continues to serve as a leading scientific and cultural institution dedicated to astronomy, space sciences, and atmospheric research across the Arab world.\n\nSince its foundation in 1998 in the Hashemite Kingdom of Jordan, the Union has contributed to supporting astronomical centers, encouraging scientific cooperation, and promoting the establishment of astronomy and space organizations throughout the region.\n\nAs Arab nations continue to invest in observatories, space agencies, and scientific research, AUASS remains committed to empowering future generations, advancing scientific knowledge, and strengthening the Arab world's contribution to astronomy and space sciences.\n\nOn the occasion of the Union's Silver Jubilee, Prof. Hamid M.K. Al-Naimiy expresses his gratitude to all scientists, researchers, educators, and enthusiasts who have contributed to the advancement of these fields and helped inspire the next generation of Arab scientists."
+    "sub": "Director of the University of Sharjah • Director General of the Sharjah Academy for Astronomy, Space Sciences and Technology",
+    "message": "Twenty-five years have passed since our colleagues, Arab and Muslim scientists, researchers, faculty members, specialists and amateurs in space science and technology and astronomy, were brought together into a great scientific, cultural and intellectual cell, embodied in the headquarters of the Arab Union for Astronomy and Space Sciences, which the Government of the Hashemite Kingdom of Jordan has graciously hosted since 1998, and which, God willing, will remain permanent."
   },
   "secretary": {
     "title": "General Secretary",
@@ -123,7 +123,7 @@
     "subtitle": "Scientists and leaders guiding astronomy and space sciences across the Arab world.",
     "members": [
       {
-        "name": "Prof. Hamid M.K. Al-Naimiy",
+        "name": "Prof. Dr. Hamid Majul Al-Nuaimi",
         "role": "President of AUASS",
         "email": "alnaimiy1@gmail.com",
         "image": "/AUASSDierctor.jpg"
