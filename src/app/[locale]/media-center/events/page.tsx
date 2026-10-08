@@ -28,7 +28,7 @@ export default async function EventsPage({
   const events = await getEventsByType(eventType);
 
   return (
-    <main className="mx-auto min-h-screen max-w-6xl px-6 py-24">
+    <main className="mx-auto min-h-screen max-w-6xl px-6 py-14 md:py-24">
       <h1 className="text-center text-3xl font-bold md:text-4xl">{ar ? eventTitles[eventType].ar : eventTitles[eventType].en}</h1>
       <div className="mx-auto mb-14 mt-5 h-px w-24 bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
 

@@ -7,7 +7,7 @@ export default function PageShell({
 }: { locale: string; eyebrow: string; title: string; children: ReactNode; showNav?: boolean }) {
   return (
     <main>
-      <section className="relative overflow-hidden px-6 pt-28 pb-14 text-center">
+      <section className="relative overflow-hidden px-6 pt-14 pb-10 md:pt-24 md:pb-14 text-center">
         <Starfield />
         <div className="relative z-10 max-w-3xl mx-auto">
           <p className="text-xs tracking-[0.25em] uppercase text-amber-300/80">{eyebrow}</p>

@@ -21,7 +21,7 @@ export default async function AlbumPage({ params }: P) {
   if (!album) notFound();
   const photos = await getPhotos(album.id);
   return (
-    <main className="mx-auto min-h-screen max-w-6xl px-4 py-24 sm:px-6">
+    <main className="mx-auto min-h-screen max-w-6xl px-4 py-14 md:py-24 sm:px-6">
       <a href={`/${locale}/gallery`} className="text-sm text-amber-300 hover:text-amber-200">
         {ar ? "← كل الألبومات" : "← All albums"}
       </a>

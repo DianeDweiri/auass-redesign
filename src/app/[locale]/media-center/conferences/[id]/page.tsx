@@ -32,7 +32,7 @@ export default async function ConferenceDetailPage({
     : null;
 
   return (
-    <main className="px-6 py-24 max-w-4xl mx-auto min-h-screen">
+    <main className="px-6 py-14 md:py-24 max-w-4xl mx-auto min-h-screen">
       {conference.image_url && (
         <img src={conference.image_url} alt={title} className="w-full h-64 object-cover rounded-2xl mb-10" />
       )}

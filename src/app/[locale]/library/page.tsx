@@ -19,7 +19,7 @@ export default async function LibraryPage({
     },
   ];
   return (
-    <main className="px-6 py-24 max-w-6xl mx-auto min-h-screen">
+    <main className="px-6 py-14 md:py-24 max-w-6xl mx-auto min-h-screen">
       <h1 className="text-3xl md:text-4xl font-bold text-center mb-4">
         {locale === "ar" ? "المكتبة" : "Library"}
       </h1>

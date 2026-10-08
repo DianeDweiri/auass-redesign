@@ -83,7 +83,7 @@ Membership in the Union is terminated in the following cases:
   const disagreeHref = "/" + locale;
 
   return (
-    <main className="px-6 py-24 max-w-3xl mx-auto min-h-screen">
+    <main className="px-6 py-14 md:py-24 max-w-3xl mx-auto min-h-screen">
       <h1 className="text-3xl md:text-4xl font-bold text-center mb-10">{locale === "ar" ? "شروط العضوية" : "Membership Terms"}</h1>
       <div className="rounded-2xl border border-white/10 bg-white/5 p-8 mb-10">
         <p className="text-amber-200/90 leading-relaxed whitespace-pre-line text-sm md:text-base">{locale === "ar" ? termsAr : termsEn}</p>

@@ -82,7 +82,7 @@ export default function ApplyPage() {
 
   if (success) {
     return (
-      <main className="px-6 py-24 max-w-2xl mx-auto min-h-screen flex flex-col items-center justify-center text-center">
+      <main className="px-6 py-14 md:py-24 max-w-2xl mx-auto min-h-screen flex flex-col items-center justify-center text-center">
         <h1 className="text-2xl md:text-3xl font-bold mb-4">{t("تم إرسال طلبك بنجاح", "Your request was submitted successfully")}</h1>
         <p className="text-gray-400 mb-8">{t("سنتواصل معك قريبًا بخصوص طلب الانتساب.", "We will contact you soon regarding your membership request.")}</p>
         <a href={`/${locale}`} className="px-6 py-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-200 font-medium">{t("العودة للرئيسية", "Back to Home")}</a>
@@ -94,7 +94,7 @@ export default function ApplyPage() {
   const labelClass = "block text-sm font-medium text-gray-300 mb-2";
 
   return (
-    <main className="px-6 py-24 max-w-2xl mx-auto min-h-screen">
+    <main className="px-6 py-14 md:py-24 max-w-2xl mx-auto min-h-screen">
       <h1 className="text-2xl md:text-4xl font-bold text-center mb-10">{t("نموذج طلب الانتساب", "Membership Application Form")}</h1>
 
       <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6 rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-10">

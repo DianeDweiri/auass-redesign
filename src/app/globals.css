@@ -35,3 +35,7 @@ h1, h2, h3, h4 { font-family: var(--font-heading), var(--font-body), system-ui, 
 
 /* letter-spacing disconnects Arabic letters, so switch it off for Arabic pages */
 html[lang="ar"] *, html[dir="rtl"] * { letter-spacing: normal !important; }
+
+/* mobile fixes */
+html { -webkit-tap-highlight-color: transparent; }
+body { overflow-x: clip; }

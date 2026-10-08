@@ -7,7 +7,7 @@ export default function ContentDetail({
   meta?: string; image?: string | null; body: string;
 }) {
   return (
-    <main className="mx-auto min-h-screen max-w-3xl px-4 py-24 sm:px-6">
+    <main className="mx-auto min-h-screen max-w-3xl px-4 py-14 md:py-24 sm:px-6">
       <a href={backHref} className="text-sm text-amber-300 hover:text-amber-200">{backLabel}</a>
       <h1 className="mt-6 text-3xl font-bold leading-snug md:text-4xl">{title}</h1>
       {meta && <p className="mt-4 text-sm text-gray-400">{meta}</p>}

@@ -163,7 +163,7 @@ export default function Navbar({ logoTitle, logoSubtitle }: { logoTitle: string;
                         <button
                           key={link.key}
                           onClick={() => handleNavClick(link)}
-                          className={`w-full text-left px-4 py-3 rounded-xl text-sm transition-all duration-200 border ${
+                          className={`w-full text-start px-4 py-3 rounded-xl text-sm transition-all duration-200 border ${
                             isActive
                               ? "text-blue-300 bg-blue-500/15 border-blue-500/30"
                               : "text-gray-300 hover:text-white hover:bg-white/8 border-transparent hover:border-white/10"
@@ -173,7 +173,7 @@ export default function Navbar({ logoTitle, logoSubtitle }: { logoTitle: string;
                             <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isActive ? "bg-blue-400" : "bg-white/20"}`} />
                             <span className="font-medium">{t(link.key)}</span>
                           </div>
-                          {link.hasDesc && <p className="text-xs mt-1 ml-3.5 text-gray-500">{t(`${link.key}Desc`)}</p>}
+                          {link.hasDesc && <p className="text-xs mt-1 ms-3.5 text-gray-500">{t(`${link.key}Desc`)}</p>}
                         </button>
                       );
                     })}
@@ -187,7 +187,7 @@ export default function Navbar({ logoTitle, logoSubtitle }: { logoTitle: string;
 
       {/* قائمة الموبايل المنسدلة (كاملة الشاشة) */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-white/10 bg-[#050816] max-h-[calc(100vh-64px)] overflow-y-auto">
+        <div className="md:hidden border-t border-white/10 bg-[#050816] max-h-[calc(100dvh-72px)] overflow-y-auto">
           {navSections.map((section) => (
             <div key={section.titleKey} className="border-b border-white/5">
               <button
@@ -203,7 +203,7 @@ export default function Navbar({ logoTitle, logoSubtitle }: { logoTitle: string;
                     <button
                       key={link.key}
                       onClick={() => handleNavClick(link)}
-                      className="text-left px-4 py-3 rounded-xl text-sm text-gray-300 hover:bg-white/5"
+                      className="text-start px-4 py-3.5 rounded-xl text-sm text-gray-300 hover:bg-white/5 active:bg-white/10"
                     >
                       {t(link.key)}
                     </button>

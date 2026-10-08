@@ -12,7 +12,7 @@ export default async function LibraryGrid({
   const items = await getLibraryItemsByCategory(category);
 
   return (
-    <main className="px-6 py-24 max-w-4xl mx-auto min-h-screen">
+    <main className="px-6 py-14 md:py-24 max-w-4xl mx-auto min-h-screen">
       <h1 className="text-3xl md:text-4xl font-bold text-center mb-16">{title}</h1>
 
       {items.length === 0 ? (

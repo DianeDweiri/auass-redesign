@@ -82,9 +82,9 @@ export default async function Home({
         </div>
       </section>
 
-      <section className="px-6 py-20 max-w-3xl mx-auto text-center"><h2 className="text-2xl md:text-3xl font-bold">{locale === "ar" ? "عن الاتحاد" : "About the Union"}</h2><div className="mx-auto mt-4 h-px w-16 bg-gradient-to-r from-transparent via-amber-400 to-transparent" /><p className="mt-6 text-gray-300 leading-loose">{locale === "ar" ? "هيئة فلكية فضائية مقرها عمّان، تأسست عام 1998، وتضم العلماء والباحثين والهواة العرب في علوم الفضاء والفلك." : "An astronomy and space body based in Amman, founded in 1998, uniting Arab scientists, researchers and amateurs in astronomy and space science."}</p><a href={`/${locale}/about`} className="inline-block mt-6 px-6 py-2.5 rounded-full border border-amber-400/40 text-amber-300 hover:bg-amber-400/10 transition-colors">{locale === "ar" ? "اقرأ المزيد" : "Read more"}</a></section>
+      <section className="px-6 py-14 md:py-20 max-w-3xl mx-auto text-center"><h2 className="text-2xl md:text-3xl font-bold">{locale === "ar" ? "عن الاتحاد" : "About the Union"}</h2><div className="mx-auto mt-4 h-px w-16 bg-gradient-to-r from-transparent via-amber-400 to-transparent" /><p className="mt-6 text-gray-300 leading-loose">{locale === "ar" ? "هيئة فلكية فضائية مقرها عمّان، تأسست عام 1998، وتضم العلماء والباحثين والهواة العرب في علوم الفضاء والفلك." : "An astronomy and space body based in Amman, founded in 1998, uniting Arab scientists, researchers and amateurs in astronomy and space science."}</p><a href={`/${locale}/about`} className="inline-block mt-6 px-6 py-2.5 rounded-full border border-amber-400/40 text-amber-300 hover:bg-amber-400/10 transition-colors">{locale === "ar" ? "اقرأ المزيد" : "Read more"}</a></section>
 
-      <section id="structure" className="px-6 py-24 max-w-6xl mx-auto">
+      <section id="structure" className="px-6 py-14 md:py-24 max-w-6xl mx-auto">
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">{tNav("structure")}</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {structureItems.map((item) => (
@@ -101,7 +101,7 @@ export default async function Home({
         </div>
       </section>
 
-      <section id="news" className="px-6 py-20 max-w-6xl mx-auto">
+      <section id="news" className="px-6 py-14 md:py-20 max-w-6xl mx-auto">
         <div className="flex items-center justify-between mb-10">
           <h2 className="text-2xl md:text-3xl font-bold">{tNews("title")}</h2>
           <a href={`/${locale}/news`} className="text-sm text-amber-300 hover:text-amber-200 transition-colors">
@@ -127,7 +127,7 @@ export default async function Home({
         )}
       </section>
 
-      <section id="activities" className="px-6 py-20 max-w-6xl mx-auto">
+      <section id="activities" className="px-6 py-14 md:py-20 max-w-6xl mx-auto">
         <div className="flex items-center justify-between mb-10">
           <h2 className="text-2xl md:text-3xl font-bold">{locale === "ar" ? "نشاطات الاتحاد" : "Union Activities"}</h2>
           <a href={`/${locale}/media-center/events?type=activity`} className="text-sm text-amber-300 hover:text-amber-200 transition-colors">
@@ -153,7 +153,7 @@ export default async function Home({
         )}
       </section>
 
-      <section id="articles" className="px-6 py-20 max-w-6xl mx-auto">
+      <section id="articles" className="px-6 py-14 md:py-20 max-w-6xl mx-auto">
         <div className="flex items-center justify-between mb-10">
           <h2 className="text-2xl md:text-3xl font-bold">{locale === "ar" ? "أحدث المقالات" : "Latest Articles"}</h2>
           <a href={`/${locale}/articles`} className="text-sm text-amber-300 hover:text-amber-200 transition-colors">
@@ -179,7 +179,7 @@ export default async function Home({
         )}
       </section>
 
-      <section id="astro" className="px-6 py-20 max-w-4xl mx-auto scroll-mt-20">
+      <section id="astro" className="px-6 py-14 md:py-20 max-w-4xl mx-auto scroll-mt-20">
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">{locale === "ar" ? "معلومات فلكية" : "Astronomical Information"}</h2>
         <p className="text-center text-gray-400 mb-10">{locale === "ar" ? "اسأل مساعدنا الفلكي الذكي عن أي معلومة أو تطبيق فلكي." : "Ask our AI astronomy assistant about any topic or app."}</p>
         <AstroAssistant locale={locale} />

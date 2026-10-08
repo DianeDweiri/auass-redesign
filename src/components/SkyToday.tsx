@@ -47,11 +47,11 @@ export default function SkyToday({ locale }: { locale: string }) {
   ).format(now);
   const days = Math.max(0, Math.ceil((NEXT_ECLIPSE - now.getTime()) / 86400000));
 
-  const card = "flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur px-4 py-3 text-start";
+  const card = "flex w-full max-w-xs sm:w-auto sm:max-w-none items-center gap-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur px-3 py-2 sm:px-4 sm:py-3 text-start";
   const label = "text-[11px] uppercase tracking-wider text-amber-300/80";
 
   return (
-    <div className="mt-10 flex flex-wrap justify-center gap-3">
+    <div className="mt-8 sm:mt-10 flex flex-col items-center sm:flex-row sm:flex-wrap justify-center gap-2 sm:gap-3">
       <div className={card}>
         <MoonIcon f={f} />
         <div>

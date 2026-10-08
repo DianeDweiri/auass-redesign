@@ -14,7 +14,7 @@ export default async function GalleryPage({
   const page = Math.max(1, parseInt(sp.page ?? "1") || 1);
   const { items, total } = await getAlbumsPage(page, SIZE);
   return (
-    <main className="mx-auto min-h-screen max-w-6xl px-6 py-24">
+    <main className="mx-auto min-h-screen max-w-6xl px-6 py-14 md:py-24">
       <h1 className="text-center text-3xl font-bold md:text-4xl">{ar ? "معرض الصور" : "Photo Gallery"}</h1>
       <div className="mx-auto mb-14 mt-5 h-px w-24 bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
       {items.length === 0 ? (
