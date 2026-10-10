@@ -15,6 +15,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         name={t("name")}
         role={t.has("role") ? t("role") : undefined}
         sub={t.has("sub") ? t("sub") : undefined}
+        heading={c.heading}
         paragraphs={c.paragraphs}
         signoff={c.signoff}
       />

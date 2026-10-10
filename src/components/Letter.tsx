@@ -11,10 +11,10 @@ function linkify(text: string) {
 }
 
 export default function Letter({
-  image, name, role, sub, paragraphs, signoff,
+  image, name, role, sub, heading, paragraphs, signoff,
 }: {
   image: string; name: string; role?: string; sub?: string;
-  paragraphs: string[]; signoff: string[];
+  heading?: string; paragraphs: string[]; signoff: string[];
 }) {
   return (
     <article className="rise relative rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-10 md:p-14">
@@ -28,6 +28,8 @@ export default function Letter({
         {role && <p className="mt-1 text-amber-300">{role}</p>}
         {sub && <p className="mt-1 text-sm text-gray-400">{sub}</p>}
       </div>
+
+      {heading && <h3 className="mb-8 text-center text-xl font-semibold leading-snug text-amber-300 md:text-2xl">{heading}</h3>}
 
       <div className="space-y-6 text-gray-300 leading-[2] text-[15px] md:text-base">
         {paragraphs.map((p, i) => (
