@@ -1,14 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
+import { useLocale } from "next-intl";
 import { Sun, Moon } from "lucide-react";
 
 export default function ThemeToggle() {
+  const locale = useLocale();
   const [light, setLight] = useState(false);
 
-  useEffect(() => {
-    setLight(document.documentElement.getAttribute("data-theme") === "light");
-  }, []);
+  // Re-apply the saved theme on load and after every language switch
+  useLayoutEffect(() => {
+    let saved = "dark";
+    try { saved = localStorage.getItem("theme") || "dark"; } catch {}
+    document.documentElement.setAttribute("data-theme", saved);
+    setLight(saved === "light");
+  }, [locale]);
 
   const toggle = () => {
     const next = light ? "dark" : "light";

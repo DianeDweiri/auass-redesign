@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
-import Script from "next/script";
+import ThemeInitScript from "@/components/ThemeInitScript";
 import { routing } from "@/i18n/routing";
 import Navbar from "@/components/Navbar";
 
@@ -45,13 +45,7 @@ export default async function LocaleLayout({
           backgroundAttachment: "fixed",
         }}
       >
-        <Script
-          id="theme-init"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}`,
-          }}
-        />
+        <ThemeInitScript />
         <NextIntlClientProvider locale={locale}>
           <Navbar
             logoTitle={
