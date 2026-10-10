@@ -43,3 +43,45 @@ body { overflow-x: clip; }
 /* mobile fixes 2 */
 html { overflow-x: clip; max-width: 100%; }
 @media (max-width: 639px) { input, select, textarea { font-size: 16px; } }
+
+/* ── LIGHT MODE (dark stays the default) ── */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="light"] body {
+  background-color: #f4f6fb !important;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(59,130,246,0.10), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(96,165,250,0.08), transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(212,167,58,0.07), transparent 40%) !important;
+  color: #0f172a !important;
+}
+[data-theme="light"] .starfield { display: none; }
+
+[data-theme="light"] .text-white { color: #0f172a; }
+[data-theme="light"] .text-gray-200 { color: #1e293b; }
+[data-theme="light"] .text-gray-300 { color: #334155; }
+[data-theme="light"] .text-gray-400 { color: #475569; }
+[data-theme="light"] .text-gray-500 { color: #64748b; }
+
+[data-theme="light"] .border-white\/5 { border-color: rgba(15,23,42,0.07); }
+[data-theme="light"] .border-white\/10 { border-color: rgba(15,23,42,0.12); }
+[data-theme="light"] .border-white\/15 { border-color: rgba(15,23,42,0.16); }
+[data-theme="light"] .border-white\/20 { border-color: rgba(15,23,42,0.20); }
+
+[data-theme="light"] .bg-white\/5 { background-color: rgba(15,23,42,0.04); }
+[data-theme="light"] .bg-white\/8 { background-color: rgba(15,23,42,0.06); }
+[data-theme="light"] .bg-white\/10 { background-color: rgba(15,23,42,0.07); }
+[data-theme="light"] .bg-white\/20 { background-color: rgba(15,23,42,0.12); }
+
+[data-theme="light"] .bg-\[\#050816\] { background-color: #ffffff; }
+[data-theme="light"] .bg-\[\#050816\]\/97 { background-color: rgba(255,255,255,0.97); }
+[data-theme="light"] .bg-\[\#050816\]\/85 { background-color: rgba(255,255,255,0.85); }
+[data-theme="light"] .bg-\[\#050816\]\/80 { background-color: rgba(255,255,255,0.80); }
+
+[data-theme="light"] .hover\:text-white:hover { color: #0f172a; }
+[data-theme="light"] .hover\:bg-white\/5:hover { background-color: rgba(15,23,42,0.06); }
+[data-theme="light"] .hover\:bg-white\/8:hover { background-color: rgba(15,23,42,0.08); }
+[data-theme="light"] .active\:bg-white\/10:active { background-color: rgba(15,23,42,0.10); }
+[data-theme="light"] .hover\:border-white\/10:hover { border-color: rgba(15,23,42,0.18); }
+[data-theme="light"] .shadow-black\/50 { --tw-shadow-color: rgba(15,23,42,0.18); }
+
+body, header, .rise { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }

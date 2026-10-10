@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/routing";
 import { Menu, X } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 type NavLink = { key: string; href: string; hasDesc?: boolean; isRoute?: boolean };
 type NavSection = { titleKey: string; links: NavLink[] };
@@ -119,6 +120,7 @@ export default function Navbar({ logoTitle, logoSubtitle }: { logoTitle: string;
             <p className="text-xs md:text-sm text-gray-400 truncate">{logoSubtitle}</p>
           </div>
 
+          <div className="hidden md:flex"><ThemeToggle /></div>
           <button
             onClick={switchLocale}
             className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-blue-500/10 hover:border-blue-500/30 transition-all duration-200 text-sm font-medium text-gray-300 hover:text-white"
@@ -130,6 +132,7 @@ export default function Navbar({ logoTitle, logoSubtitle }: { logoTitle: string;
 
         {/* أزرار الموبايل: اللغة + الهامبرغر */}
         <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
           <button
             onClick={switchLocale}
             className="flex items-center gap-1 px-3 py-2 rounded-full border border-white/10 bg-white/5 text-xs font-medium text-gray-300"
