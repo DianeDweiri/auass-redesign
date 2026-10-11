@@ -85,3 +85,28 @@ html { overflow-x: clip; max-width: 100%; }
 [data-theme="light"] .shadow-black\/50 { --tw-shadow-color: rgba(15,23,42,0.18); }
 
 body, header, .rise { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+
+/* ── LIGHT MODE: hero text stays white, gold text gets darker ── */
+[data-theme="light"] #home { color: #ffffff; }
+[data-theme="light"] #home .text-white { color: #ffffff; }
+[data-theme="light"] #home .text-gray-200 { color: #e5e7eb; }
+[data-theme="light"] #home .text-gray-300 { color: #d1d5db; }
+[data-theme="light"] #home .text-gray-400 { color: #cbd5e1; }
+[data-theme="light"] #home .text-amber-300,
+[data-theme="light"] #home .text-amber-300\/80 { color: #fcd34d; }
+[data-theme="light"] #home .hover\:text-amber-300:hover { color: #fcd34d; }
+
+[data-theme="light"] .text-amber-200\/90 { color: #92400e; }
+[data-theme="light"] .text-amber-300,
+[data-theme="light"] .text-amber-300\/80,
+[data-theme="light"] .text-amber-300\/90 { color: #a16207; }
+[data-theme="light"] .text-amber-400\/70 { color: #b45309; }
+[data-theme="light"] .hover\:text-amber-300:hover,
+[data-theme="light"] .hover\:text-amber-200:hover,
+[data-theme="light"] .group:hover .group-hover\:text-amber-300 { color: #854d0e; }
+[data-theme="light"] .decoration-amber-300\/40 { text-decoration-color: rgba(161,98,7,0.45); }
+[data-theme="light"] .hover\:decoration-amber-300:hover { text-decoration-color: #a16207; }
+[data-theme="light"] .marker\:text-amber-400 *::marker,
+[data-theme="light"] .marker\:text-amber-400::marker { color: #b45309; }
+[data-theme="light"] .text-emerald-300 { color: #047857; }
+[data-theme="light"] .text-red-300 { color: #b91c1c; }

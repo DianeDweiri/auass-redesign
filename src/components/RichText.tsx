@@ -30,12 +30,18 @@ function inline(text: string): ReactNode[] {
   });
 }
 
-export default function RichText({ text, className = "" }: { text: string; className?: string }) {
+export default function RichText({ text, className = "", images = false }: { text: string; className?: string; images?: boolean }) {
   const blocks = text.replace(/\r\n/g, "\n").trim().split(/\n{2,}/).filter(Boolean);
   return (
     <div className={`space-y-5 ${className}`}>
       {blocks.map((b, i) => {
         const lines = b.split("\n");
+        const img = b.trim().match(/^!\[([^\]]*)\]\((https:\/\/[^)\s]+)\)$/);
+        if (img) {
+          return images ? (
+            <img key={i} src={img[2]} alt={img[1]} loading="lazy" decoding="async" className="mx-auto h-auto max-w-full rounded-xl border border-white/10" />
+          ) : null;
+        }
         if (lines.every((l) => /^\s*[-•]\s+/.test(l))) {
           return (
             <ul key={i} className="list-disc ps-6 space-y-1.5 marker:text-amber-400">
@@ -58,7 +64,7 @@ export default function RichText({ text, className = "" }: { text: string; class
 // plain-text preview for cards (strips links/bold so no raw markdown shows)
 export function excerpt(text: string | null | undefined, max = 170) {
   if (!text) return "";
-  const t = text
+  const t = text.replace(/!\[[^\]]*\]\([^)\s]+\)/g, "")
     .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1")
     .replace(/\*\*/g, "")
     .replace(/https?:\/\/\S+/g, "")

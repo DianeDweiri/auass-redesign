@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import Starfield from "./Starfield";
 
 type Slide = { img: string; title: string };
 
@@ -100,7 +99,12 @@ export default function HeroStage({
       className="relative min-h-svh flex items-center justify-center px-6 pb-64 overflow-hidden select-none"
       style={{ touchAction: "pan-y" }}
     >
-      <Starfield />
+      <img
+        src="/hero.png"
+        alt=""
+        draggable={false}
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+      />
 
       {n > 0 && (
         <div
@@ -135,60 +139,10 @@ export default function HeroStage({
         style={{ background: "radial-gradient(ellipse at center, rgba(5,8,22,0.8), transparent 65%)" }}
       />
 
-      <svg
-        viewBox="0 0 400 400"
-        aria-hidden
-        className="absolute left-1/2 top-[calc(50%-8rem)] -translate-x-1/2 -translate-y-1/2 w-[min(95vw,75vh,760px)] opacity-30 pointer-events-none"
-        fill="none"
-        stroke={GOLD}
-      >
-        <g ref={outer}>
-          <circle cx="200" cy="200" r="192" strokeWidth="1.5" />
-          <circle cx="200" cy="200" r="178" strokeWidth="0.6" />
-          {TICKS.map((a) => (
-            <line
-              key={a}
-              x1="200" y1="8" x2="200" y2={a % 30 === 0 ? 24 : 15}
-              strokeWidth={a % 30 === 0 ? 1.4 : 0.6}
-              transform={`rotate(${a} 200 200)`}
-            />
-          ))}
-        </g>
-        <g ref={rete}>
-          <circle cx="200" cy="170" r="125" strokeWidth="1.2" strokeDasharray="2 5" />
-          <circle cx="200" cy="200" r="150" strokeWidth="0.8" />
-          {POINTERS.map((a) => (
-            <path
-              key={a}
-              d="M200 44 L205 56 L200 68 L195 56 Z"
-              fill={GOLD}
-              stroke="none"
-              transform={`rotate(${a} 200 200)`}
-            />
-          ))}
-        </g>
-        <g>
-          <circle cx="200" cy="200" r="100" strokeWidth="0.8" />
-          <circle cx="200" cy="200" r="64" strokeWidth="0.8" />
-          <circle cx="200" cy="200" r="28" strokeWidth="1" />
-          <line x1="200" y1="60" x2="200" y2="340" strokeWidth="0.6" />
-          <line x1="60" y1="200" x2="340" y2="200" strokeWidth="0.6" />
-          <circle cx="200" cy="200" r="3" fill={GOLD} stroke="none" />
-        </g>
-        <g ref={alidade}>
-          <line x1="200" y1="30" x2="200" y2="370" strokeWidth="1" />
-          <circle cx="200" cy="30" r="4" fill={GOLD} stroke="none" />
-        </g>
-      </svg>
 
       {children}
 
       <div className="absolute bottom-6 inset-x-0 z-20 text-center px-6">
-        {!touched && (
-          <p className="text-xs text-amber-300/70 mb-2 animate-pulse">
-            {ar ? "اسحب لتدوير الإسطرلاب" : "Drag to turn the astrolabe"}
-          </p>
-        )}
         {n > 0 && (
           <a
             href={`/${locale}/news`}
