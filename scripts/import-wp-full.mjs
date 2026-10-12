@@ -43,12 +43,13 @@ const fullSize = (u) => u.replace(/-\d+x\d+(?=\.(png|jpe?g|webp|gif)(\?|$))/i, "
 const norm = (u) => { const a = abs(u); return a ? fullSize(a) : null; };
 const SKIP_IMG = /wp-includes|emoji|gravatar|\/plugins\/|spinner/i;
 
+const OWN = (u) => { try { const h = new URL(u).hostname; return h === "auass.com" || h.endsWith(".auass.com"); } catch { return false; } };
 function imgSrc(tag) {
   for (const n of ["data-lazy-src", "data-src", "src"]) {
     const v = attr(tag, n);
     if (v && !v.startsWith("data:")) {
       const a = abs(v);
-      if (a && a.startsWith("https://") && !SKIP_IMG.test(a)) return a;
+      if (a && a.startsWith("https://") && !SKIP_IMG.test(a) && OWN(a)) return a;
     }
   }
   return null;
@@ -175,6 +176,11 @@ for (const { p } of work) {
 
 const existingInline = await listFolder("wp/inline");
 const existingFiles = await listFolder("wp/files");
+const wantedNames = new Set([...imgKeys.keys()].map(imgName));
+const coverUrls = new Set();
+for (const g of Object.keys(have)) for (const r of have[g].values()) if (r.image_url) coverUrls.add(r.image_url);
+const fullRun = args.news === undefined && args.articles === undefined && args.activities === undefined;
+const prune = REFRESH && fullRun ? [...existingInline].filter((n) => !wantedNames.has(n) && !coverUrls.has(pubUrl("wp/inline/" + n))) : [];
 const imgMap = new Map(), fileMap = new Map();
 const toUpImgs = [], toUpFiles = [];
 for (const k of imgKeys.keys()) {
@@ -276,6 +282,7 @@ console.log(`linked files (pdf/doc/...): ${fileKeys.size} unique | to copy: ${to
 console.log(`posts containing <video>: ${videoPosts} (they get a link to the old file for now)`);
 console.log(`existing rows to backfill wp_link: ${backfill.length}${REFRESH ? ` | existing rows to REFRESH (content rewritten): ${exItems.length}` : " (add --refresh to also rewrite their text with images)"}`);
 
+console.log(`stored images from other sites that no post uses: ${prune.length}${args.prune ? " | will be deleted" : " (add --prune to delete them)"}`);
 if (!RUN) {
   const sample = work.find((x) => postImgs(x.p.content.rendered).length >= 2) || work[0];
   if (sample) console.log(`\n--- SAMPLE (${sample.g} #${sample.p.id}: ${titleOf(sample.p).slice(0, 50)}) ---\n${toText(sample.p.content.rendered).slice(0, 700)}\n-----`);
@@ -369,5 +376,12 @@ await pool("updating existing rows", updates, 4, async ({ x, patch }) => {
   if (error) failed.push(`UPDATE ${x.g} ${x.p.id}: ${error.message}`);
 });
 
+if (args.prune && prune.length) {
+  for (let i = 0; i < prune.length; i += 100) {
+    const { error } = await sb.storage.from(BUCKET).remove(prune.slice(i, i + 100).map((n) => "wp/inline/" + n));
+    if (error) console.log("prune error:", error.message);
+  }
+  console.log("deleted", prune.length, "unused images from storage");
+}
 if (failed.length) { fs.writeFileSync("/tmp/wp-failed.txt", failed.join("\n")); console.log(`\n${failed.length} items failed, listed in /tmp/wp-failed.txt`); }
 console.log("\nDone.");
