@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     default: "الاتحاد العربي لعلوم الفضاء والفلك | AUASS",
     template: "%s | AUASS",
   },
-  description: "الاتحاد العربي لعلوم الفضاء والفلك - منصة علمية مخصصة لتطوير علم الفلك وأبحاث الفضاء والتعاون في العالم العربي.",
+  description: "نحو ريادة عربية في علوم الفضاء والفلك، من خلال البحث العلمي والابتكار وبناء الشراكات وتوحيد الجهود العلمية العربية",
 
 };
 import { NextIntlClientProvider, hasLocale } from "next-intl";
