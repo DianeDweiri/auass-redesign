@@ -64,6 +64,15 @@ const top = pages.filter((p) => !p.parent).map((p) => `${keyOf(p.link)} | ${dec(
 fs.writeFileSync("/tmp/legacy-pages.txt", top.join("\n"));
 
 fs.mkdirSync("src/data", { recursive: true });
+const refMap = {};
+{
+  const { data: refs, error: refErr } = await sb.from("reference_pages").select("id,wp_link,title_ar");
+  if (refErr) console.log("reference_pages not readable yet: " + refErr.message);
+  for (const r of refs ?? []) {
+    const k = r.wp_link ? keyOf(r.wp_link) : null;
+    if (k) refMap[k] = "/" + (hasArabic(r.title_ar) ? "ar" : "en") + "/reference/" + r.id;
+  }
+}
 const pageMap = {}, unmapped = [];
 for (const p of pages) {
   const k = keyOf(p.link);
@@ -72,7 +81,7 @@ for (const p of pages) {
   if (t) pageMap[k] = t; else unmapped.push(k + " | " + dec(p.title.rendered).slice(0, 45));
 }
 fs.writeFileSync("/tmp/legacy-unmapped.txt", unmapped.sort().join("\n"));
-fs.writeFileSync("src/data/legacy-redirects.json", JSON.stringify({ bySlug, byId, pages: { ...pageMap, ...PAGES } }));
+fs.writeFileSync("src/data/legacy-redirects.json", JSON.stringify({ bySlug, byId, pages: { ...pageMap, ...refMap, ...PAGES } }));
 console.log("pages mapped: " + Object.keys(pageMap).length + " of " + pages.length + " | unmapped: " + unmapped.length + " (/tmp/legacy-unmapped.txt)");
 const kb = Math.round(fs.statSync("src/data/legacy-redirects.json").size / 1024);
 console.log(`rows: ${total} | slugs mapped: ${Object.keys(bySlug).length} | ?p=ID links: ${Object.keys(byId).length} | rows without wp_link: ${noLink} | duplicate slugs: ${dup} | file: ${kb} KB`);

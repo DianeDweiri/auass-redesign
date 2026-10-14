@@ -42,6 +42,27 @@ export default function RichText({ text, className = "", images = false }: { tex
             <img key={i} src={img[2]} alt={img[1]} loading="lazy" decoding="async" className="mx-auto h-auto max-w-full rounded-xl border border-white/10" />
           ) : null;
         }
+        if (lines.length >= 2 && lines.every((l) => l.trim().startsWith("|")) && /^\|\s*:?-{3,}/.test(lines[1].trim())) {
+          const cells = (l: string) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+          const head = cells(lines[0]);
+          const rows = lines.slice(2).map(cells);
+          return (
+            <div key={i} className="overflow-x-auto rounded-xl border border-white/10">
+              <table className="w-full text-start text-sm">
+                <thead className="bg-white/[0.06] text-amber-300">
+                  <tr>{head.map((c, j) => <th key={j} className="px-4 py-2.5 text-start font-semibold">{inline(c)}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {rows.map((r, j) => (
+                    <tr key={j} className="border-t border-white/10">
+                      {r.map((c, k) => <td key={k} className="px-4 py-2 align-top">{inline(c)}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
         if (lines.every((l) => /^\s*[-•]\s+/.test(l))) {
           return (
             <ul key={i} className="list-disc ps-6 space-y-1.5 marker:text-amber-400">
