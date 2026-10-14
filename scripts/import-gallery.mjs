@@ -105,6 +105,15 @@ const albums = big.map((g) => {
 const pick = (items) =>
   items.length <= CAP ? items : Array.from({ length: CAP }, (_, i) => items[Math.round((i * (items.length - 1)) / (CAP - 1))]);
 
+const gotIds = new Set();
+for (let from = 0; ; from += 1000) {
+  const { data, error } = await sb.from("photos").select("wp_media_id").range(from, from + 999);
+  if (error || !data) break;
+  data.forEach((r) => gotIds.add(Number(r.wp_media_id)));
+  if (data.length < 1000) break;
+}
+const newPlanned = albums.reduce((n, a) => n + pick(a.items).filter((m) => !gotIds.has(m.id)).length, 0);
+console.log("new photos to add: " + newPlanned + " (up to ~" + Math.round(newPlanned * 0.15) + " MB) | already stored: " + gotIds.size);
 const planned = albums.reduce((n, a) => n + pick(a.items).length, 0);
 console.log(`images found: ${media.length} | after filtering: ${good.length} | albums (>=${MIN} photos): ${albums.length} | photos to import: ${planned} (~${Math.round(planned * 0.15)} MB)`);
 const buckets = { "3-5": 0, "6-20": 0, "21-60": 0, "61+": 0 };
@@ -119,8 +128,8 @@ if (!RUN) {
 }
 
 await sb.storage.createBucket("content", { public: true });
-const { data: ex } = await sb.from("albums").select("wp_key");
-const have = new Set((ex ?? []).map((r) => r.wp_key));
+const { data: ex } = await sb.from("albums").select("id,wp_key,photo_count");
+const have = new Map((ex ?? []).map((r) => [r.wp_key, r]));
 
 async function upload(m) {
   try {
@@ -138,11 +147,22 @@ async function upload(m) {
 
 let done = 0, skipped = 0, failed = 0;
 for (const [i, a] of albums.entries()) {
-  if (have.has(a.key)) { skipped++; continue; }
-  const items = pick(a.items), ok = [];
+  const prev = have.get(a.key);
+  let items = pick(a.items);
+  if (prev) items = items.filter((m) => !gotIds.has(m.id));
+  if (prev && !items.length) { skipped++; continue; }
+  const ok = [];
   for (let j = 0; j < items.length; j += 4) {
     const res = await Promise.all(items.slice(j, j + 4).map(upload));
     ok.push(...res.filter(Boolean));
+  }
+  if (prev) {
+    if (!ok.length) { failed++; continue; }
+    const { error: e3 } = await sb.from("photos").insert(ok.map((p) => ({ album_id: prev.id, wp_media_id: p.id, url: p.url })));
+    if (e3) { failed++; console.log("\n  top-up failed: " + e3.message); continue; }
+    await sb.from("albums").update({ photo_count: prev.photo_count + ok.length }).eq("id", prev.id);
+    done++;
+    continue;
   }
   if (ok.length < MIN) { failed++; console.log(`\n  skipped "${a.title_ar.slice(0, 40)}": only ${ok.length} images copied`); continue; }
   const { data: row, error } = await sb.from("albums")

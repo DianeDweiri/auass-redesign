@@ -64,6 +64,27 @@ const pages = KEEP.map((k) => all.find((p) => keyOf(p.link) === k)).filter(Boole
 for (const k of KEEP) if (!pages.some((p) => keyOf(p.link) === k)) console.log("NOT FOUND on the old site:", k);
 for (const p of pages) p.content.rendered = stripInjected(p.content.rendered);
 
+const PDFRE = /\[pdf-embedder[^\]]*?url=(?:&#822[01];|["'])?(https?:\/\/[^\s"'\]]+?\.pdf)[^\]]*\]/gi;
+const pdfMap = new Map();
+{
+  const found = new Set();
+  for (const p of pages) for (const m of p.content.rendered.matchAll(PDFRE)) found.add(m[1].replace(/^http:\/\//i, "https://"));
+  for (const u of found) {
+    const name = h16(u).slice(0, 8) + "-" + ((u.split("/").pop() || "").replace(/\.pdf$/i, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "file") + ".pdf";
+    let size = 0;
+    try { size = Number((await fetch(u, { method: "HEAD", headers: UA })).headers.get("content-length") || 0); } catch {}
+    console.log("PDF found:", u.slice(-50), "|", size ? (size / 1048576).toFixed(1) + " MB" : "size unknown");
+    if (!RUN || size > 45 * 1048576) continue;
+    try {
+      const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(120000) });
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (r.ok && buf.slice(0, 4).toString() === "%PDF" && buf.length <= 45 * 1048576) {
+        const { error } = await sb.storage.from(BUCKET).upload("wp/files/" + name, buf, { contentType: "application/pdf", upsert: true });
+        if (!error) pdfMap.set(u, pubUrl("wp/files/" + name));
+      }
+    } catch {}
+  }
+}
 // 2) images
 const imgKeys = new Map();
 for (const p of pages)
@@ -94,6 +115,7 @@ function toText(html) {
   let s = html
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, "")
+    .replace(PDFRE, (_, u) => { const k = u.replace(/^http:\/\//i, "https://"); return "\n\n[تحميل الملف (PDF)](" + (pdfMap.get(k) || k) + ")\n\n"; })
     .replace(/\[\/?[a-z][a-z0-9_-]*(\s[^\]]*)?\]/gi, (m) => { shortcodes.push(m); return ""; })
     .replace(/<iframe[^>]+src=["']([^"']+)["'][^>]*>[\s\S]*?<\/iframe>/gi, (_, u) =>
       "\n\n" + u.replace(/^\/\//, "https://").replace("youtube.com/embed/", "youtube.com/watch?v=") + "\n\n")
