@@ -22,6 +22,12 @@ const RULES = [
   [/المركز-الإعلامي/, "/media-center"],
   [/magazine|مجلة|مجلات|al-kawn|alkawn|thuraya/, "/library/magazines"],
   [/published-books|كتب-فلكية-3|scientific-research|ابحاث|الأبحاث|التقارير-السنوية/, "/library/publications"],
+  // "مكتب" (office) contains "كتب" (books), so these must come before the library rule
+  [/awroad|مكتب-تنمية|^en\/brief$/, "/related-sites"],
+  [/request-to-join|join-auass/, "/affiliation"],
+  [/^صور\//, "/gallery"],
+  [/youth-meeting/, "/media-center/conferences"],
+  [/important-upcoming-events|أحداث-هامة/, "/media-center/events?type=activity"],
   [/library|مكتبة|books|كتب/, "/library"],
   [/مواقع-ذات-صلة|related|عناوين-مواقع|الهيئات-والجمعيات|amateur-astronomy-associations/, "/related-sites"],
   [/contact|اتصل|التواصل/, "/contact"],
