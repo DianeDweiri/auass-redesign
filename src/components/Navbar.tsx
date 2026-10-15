@@ -36,7 +36,6 @@ const navSections: NavSection[] = [
     titleKey: "info",
     links: [
       { key: "astroInfo", href: "#astro" },
-      { key: "reference", href: "/reference", isRoute: true },
       { key: "relatedSites", href: "/related-sites", isRoute: true },
     ],
   },

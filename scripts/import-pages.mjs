@@ -53,12 +53,28 @@ const pubUrl = (path) => sb.storage.from(BUCKET).getPublicUrl(path).data.publicU
 console.log(RUN ? "MODE: REAL RUN" : "MODE: DRY RUN (nothing is written)");
 
 // 1) read the pages
+async function getJson(url, tries = 4) {
+  let last = "";
+  for (let t = 1; t <= tries; t++) {
+    try {
+      const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(90000) });
+      const text = await r.text();
+      if (!r.ok) { last = `HTTP ${r.status}: ` + text.slice(0, 120).replace(/\s+/g, " "); }
+      else {
+        const i = text.search(/[\[{]/);
+        try { return { json: JSON.parse(i > 0 ? text.slice(i) : text), pages: +r.headers.get("x-wp-totalpages") || 1 }; }
+        catch { last = "not JSON: " + text.slice(0, 120).replace(/\s+/g, " "); }
+      }
+    } catch (e) { last = e.message; }
+    await new Promise((res) => setTimeout(res, 1500 * t));
+  }
+  throw new Error("old site did not return valid JSON for " + url + " (" + last + ")");
+}
 const all = [];
 for (let p = 1; ; p++) {
-  const r = await fetch(`${WP}/pages?per_page=100&page=${p}&_fields=id,link,title,content`, { headers: UA });
-  if (!r.ok) break;
-  all.push(...await r.json());
-  if (p >= (+r.headers.get("x-wp-totalpages") || 1)) break;
+  const { json, pages: tp } = await getJson(`${WP}/pages?per_page=20&page=${p}&_fields=id,link,title,content`);
+  all.push(...json);
+  if (p >= tp) break;
 }
 const pages = KEEP.map((k) => all.find((p) => keyOf(p.link) === k)).filter(Boolean);
 for (const k of KEEP) if (!pages.some((p) => keyOf(p.link) === k)) console.log("NOT FOUND on the old site:", k);
