@@ -106,6 +106,27 @@ export const CONTENT_TYPES: ContentType[] = [
       { name: "sort_order", label: "الترتيب في القائمة (الأصغر أولًا)", kind: "number", def: "100" },
     ],
   },
+  {
+    key: "conferences", table: "conferences", label: "المؤتمرات", single: "مؤتمر", idKind: "int",
+    titleCol: "title_ar", dateCol: null, order: { col: "id", asc: false }, publishedCol: "published",
+    fields: [
+      T_AR,
+      T_EN,
+      { name: "slug", label: "الرابط المختصر (إنجليزي، بدون مسافات)", kind: "text", required: true, dir: "ltr", help: "مثال: 8th-arab-conference-2027" },
+      { name: "summary_ar", label: "ملخص قصير بالعربية", kind: "area", dir: "rtl", max: 1500 },
+      { name: "summary_en", label: "Short summary in English (اختياري)", kind: "area", dir: "ltr", max: 1500 },
+      { name: "content_ar", label: "التفاصيل بالعربية", kind: "rich", dir: "rtl" },
+      C_EN,
+      { name: "location_ar", label: "المكان بالعربية", kind: "text", dir: "rtl" },
+      { name: "location_en", label: "Location in English (اختياري)", kind: "text", dir: "ltr" },
+      { name: "start_date", label: "تاريخ البدء", kind: "date" },
+      { name: "end_date", label: "تاريخ الانتهاء", kind: "date" },
+      { name: "registration_url", label: "رابط التسجيل (اختياري)", kind: "text", dir: "ltr" },
+      { name: "contact_email", label: "بريد التواصل (اختياري)", kind: "text", dir: "ltr" },
+      { name: "image_url", label: "صورة الغلاف", kind: "image" },
+      { name: "published", label: "منشور", kind: "bool", def: true },
+    ],
+  },
 ];
 
 export const getType = (key: string) => CONTENT_TYPES.find((t) => t.key === key);
