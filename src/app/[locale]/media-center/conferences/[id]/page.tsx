@@ -1,6 +1,8 @@
 import { getConferenceById } from "@/lib/conferences";
 import { notFound } from "next/navigation";
 import ConferenceTabs from "@/components/ConferenceTabs";
+import RichText from "@/components/RichText";
+import { htmlToText } from "@/lib/htmlToText";
 
 export default async function ConferenceDetailPage({
   params,
@@ -45,7 +47,7 @@ export default async function ConferenceDetailPage({
       </div>
 
       {summary && <p className="text-gray-300 text-lg mb-8 leading-relaxed">{summary}</p>}
-      {content && <p className="text-gray-300 leading-relaxed whitespace-pre-line mb-12">{content}</p>}
+      {content && <RichText images text={htmlToText(content)} className="text-gray-300 leading-relaxed mb-12" />}
 
       <ConferenceTabs
         locale={locale}
