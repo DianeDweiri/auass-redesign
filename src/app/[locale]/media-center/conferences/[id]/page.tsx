@@ -36,7 +36,7 @@ export default async function ConferenceDetailPage({
   return (
     <main className="px-6 py-14 md:py-24 max-w-4xl mx-auto min-h-screen">
       {conference.image_url && (
-        <img src={conference.image_url} alt={title} className="w-full h-64 object-cover rounded-2xl mb-10" />
+        <img src={conference.image_url} alt={title} className="w-full h-auto max-h-[560px] object-cover object-top rounded-2xl mb-10" />
       )}
 
       <h1 className="text-2xl md:text-4xl font-bold mb-4">{title}</h1>
