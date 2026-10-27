@@ -33,8 +33,8 @@ function initial(cfg: ContentType, row: Row | null): Vals {
   return v;
 }
 
-function RichField({ name, label, value, onChange, dir }: {
-  name: string; label: string; value: string; onChange: (v: string) => void; dir: "rtl" | "ltr";
+function RichField({ name, label, value, onChange, dir, onImages }: {
+  name: string; label: string; value: string; onChange: (v: string) => void; dir: "rtl" | "ltr"; onImages?: (urls: string[]) => void;
 }) {
   const ref = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -67,17 +67,21 @@ function RichField({ name, label, value, onChange, dir }: {
       const block = v.slice(start, end).split("\n").map((l) => (l.startsWith("- ") ? l : "- " + l)).join("\n");
       return { text: v.slice(0, start) + block + v.slice(end), from: start, to: start + block.length };
     });
-  async function onFile(file: File | undefined) {
-    if (!file) return;
+  async function onFiles(files: FileList | null) {
+    const list = Array.from(files ?? []);
+    if (!list.length) return;
     setBusy(true);
+    const urls: string[] = [];
     try {
-      const url = await upload("/admin/upload", file);
-      edit((v, s, e) => {
-        const ins = `\n\n![](${url})\n\n`;
-        return { text: v.slice(0, s) + ins + v.slice(e), from: s + ins.length, to: s + ins.length };
-      });
-    } catch (err) {
-      window.alert(err instanceof Error ? err.message : "فشل رفع الصورة");
+      for (const file of list) {
+        try { urls.push(await upload("/admin/upload", file)); }
+        catch (err) { window.alert((err instanceof Error ? err.message : "فشل رفع الصورة") + " — " + file.name); }
+      }
+      if (urls.length) {
+        const ins = urls.map((u) => `\n\n![](${u})\n\n`).join("");
+        edit((v, s, e) => ({ text: v.slice(0, s) + ins + v.slice(e), from: s + ins.length, to: s + ins.length }));
+        onImages?.(urls);
+      }
     } finally {
       setBusy(false);
       if (fileRef.current) fileRef.current.value = "";
@@ -96,7 +100,7 @@ function RichField({ name, label, value, onChange, dir }: {
           <button type="button" onClick={() => setPreview((p) => !p)} className={tb}>{preview ? "تحرير" : "معاينة"}</button>
         </div>
       </div>
-      <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => onFile(e.target.files?.[0])} />
+      <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={(e) => onFiles(e.target.files)} />
       <textarea
         ref={ref} name={name} dir={dir} rows={14} value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -201,7 +205,17 @@ export default function Editor({ cfg, row, saved }: { cfg: ContentType; row: Row
                 </div>
               );
             case "rich":
-              return <RichField key={f.name} name={f.name} label={label} value={str(f.name)} onChange={(v) => set(f.name, v)} dir={f.dir ?? "rtl"} />;
+              return (
+                <RichField
+                  key={f.name} name={f.name} label={label} value={str(f.name)} onChange={(v) => set(f.name, v)} dir={f.dir ?? "rtl"}
+                  onImages={f.name.endsWith("_ar") && cfg.fields.some((x) => x.name === f.name.replace(/_ar$/, "_en")) ? (urls) => {
+                    const k = f.name.replace(/_ar$/, "_en");
+                    const cur = str(k);
+                    const add = urls.filter((u) => !cur.includes(u)).map((u) => `![](${u})`).join("\n\n");
+                    if (add) set(k, (cur.trim() ? cur.trim() + "\n\n" : "") + add);
+                  } : undefined}
+                />
+              );
             case "image":
               return <ImageField key={f.name} name={f.name} label={label} value={str(f.name)} onChange={(v) => set(f.name, v)} />;
             case "file":

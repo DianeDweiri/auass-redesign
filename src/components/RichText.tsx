@@ -4,7 +4,7 @@ const TOKEN = /(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*|https?:\/\/[^\s<>()]+|[\w.+-
 const LINK = "text-amber-300 underline underline-offset-4 decoration-amber-300/40 hover:decoration-amber-300 break-words";
 const safe = (u: string) => (/^(https?:\/\/|mailto:)/i.test(u) ? u : null);
 
-function inline(text: string): ReactNode[] {
+function inline(text: string, ar = true): ReactNode[] {
   return text.split(TOKEN).map((p, i) => {
     if (!p) return null;
     let m = p.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
@@ -19,7 +19,7 @@ function inline(text: string): ReactNode[] {
       const url = tail ? p.slice(0, -tail.length) : p;
       return (
         <Fragment key={i}>
-          <a href={url} target="_blank" rel="noopener noreferrer" dir="ltr" className={LINK}>{url}</a>{tail}
+          <a href={url} target="_blank" rel="noopener noreferrer" title={url} className={LINK}>{/\.pdf($|\?)/i.test(url) ? (ar ? "تحميل الملف (PDF)" : "Download file (PDF)") : (ar ? "لمزيد من التفاصيل" : "More details")}</a>{tail}
         </Fragment>
       );
     }
@@ -31,6 +31,7 @@ function inline(text: string): ReactNode[] {
 }
 
 export default function RichText({ text, className = "", images = false }: { text: string; className?: string; images?: boolean }) {
+  const ar = /[\u0600-\u06FF]/.test(text);
   const blocks = text.replace(/\r\n/g, "\n").trim().split(/\n{2,}/).filter(Boolean);
   return (
     <div className={`space-y-5 ${className}`}>
@@ -50,12 +51,12 @@ export default function RichText({ text, className = "", images = false }: { tex
             <div key={i} className="overflow-x-auto rounded-xl border border-white/10">
               <table className="w-full text-start text-sm">
                 <thead className="bg-white/[0.06] text-amber-300">
-                  <tr>{head.map((c, j) => <th key={j} className="px-4 py-2.5 text-start font-semibold">{inline(c)}</th>)}</tr>
+                  <tr>{head.map((c, j) => <th key={j} className="px-4 py-2.5 text-start font-semibold">{inline(c, ar)}</th>)}</tr>
                 </thead>
                 <tbody>
                   {rows.map((r, j) => (
                     <tr key={j} className="border-t border-white/10">
-                      {r.map((c, k) => <td key={k} className="px-4 py-2 align-top">{inline(c)}</td>)}
+                      {r.map((c, k) => <td key={k} className="px-4 py-2 align-top">{inline(c, ar)}</td>)}
                     </tr>
                   ))}
                 </tbody>
@@ -66,14 +67,14 @@ export default function RichText({ text, className = "", images = false }: { tex
         if (lines.every((l) => /^\s*[-•]\s+/.test(l))) {
           return (
             <ul key={i} className="list-disc ps-6 space-y-1.5 marker:text-amber-400">
-              {lines.map((l, j) => <li key={j}>{inline(l.replace(/^\s*[-•]\s+/, ""))}</li>)}
+              {lines.map((l, j) => <li key={j}>{inline(l.replace(/^\s*[-•]\s+/, ""), ar)}</li>)}
             </ul>
           );
         }
         return (
           <p key={i}>
             {lines.map((l, j) => (
-              <Fragment key={j}>{j > 0 && <br />}{inline(l)}</Fragment>
+              <Fragment key={j}>{j > 0 && <br />}{inline(l, ar)}</Fragment>
             ))}
           </p>
         );
