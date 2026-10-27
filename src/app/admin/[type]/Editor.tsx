@@ -184,7 +184,7 @@ export default function Editor({ cfg, row, saved }: { cfg: ContentType; row: Row
       {saved && <p className="mb-4 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">تم الحفظ.</p>}
 
       <form action={formAction} className="space-y-6">
-        <input type="hidden" name="type" value={cfg.key} />
+        <input type="hidden" name="_section" value={cfg.key} />
         <input type="hidden" name="id" value={id} />
 
         {cfg.fields.map((f) => {
@@ -270,7 +270,7 @@ export default function Editor({ cfg, row, saved }: { cfg: ContentType; row: Row
           onSubmit={(e) => { if (!window.confirm("حذف هذا العنصر نهائيًا؟")) e.preventDefault(); }}
           className="mt-10 border-t border-white/10 pt-6"
         >
-          <input type="hidden" name="type" value={cfg.key} />
+          <input type="hidden" name="_section" value={cfg.key} />
           <input type="hidden" name="id" value={id} />
           {row.wp_id != null && <p className="mb-3 text-sm text-amber-200">تنبيه: له رابط قديم على الموقع السابق. حذفه سيجعل الرابط القديم يعطي صفحة غير موجودة.</p>}
           <button className="rounded-xl border border-red-500/40 px-5 py-2.5 text-sm text-red-300 hover:bg-red-500/10">حذف</button>

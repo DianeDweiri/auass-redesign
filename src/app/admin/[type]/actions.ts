@@ -56,7 +56,7 @@ function readField(f: Field, fd: FormData): Read {
 
 export async function saveContent(_prev: State, fd: FormData): Promise<State> {
   await requireAdmin();
-  const cfg = getType(clean(fd.get("type")));
+  const cfg = getType(clean(fd.get("_section")));
   if (!cfg) return { error: "نوع غير معروف." };
   const id = clean(fd.get("id"));
   if (id && !ID[cfg.idKind].test(id)) return { error: "معرّف غير صالح." };
@@ -77,7 +77,7 @@ export async function saveContent(_prev: State, fd: FormData): Promise<State> {
 
 export async function deleteContent(fd: FormData) {
   await requireAdmin();
-  const cfg = getType(clean(fd.get("type")));
+  const cfg = getType(clean(fd.get("_section")));
   const id = clean(fd.get("id"));
   if (!cfg || !ID[cfg.idKind].test(id)) return;
   await admin.from(cfg.table).delete().eq("id", id);
