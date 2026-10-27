@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
   const form = await req.formData().catch(() => null);
   const file = form?.get("file");
   if (!(file instanceof File)) return NextResponse.json({ error: "لم يتم اختيار ملف" }, { status: 400 });
-  if (file.size > 25 * 1024 * 1024) return NextResponse.json({ error: "الملف أكبر من 25 ميغابايت. ارفعه في مكان آخر والصق رابطه." }, { status: 413 });
+  if (file.size > 45 * 1024 * 1024) return NextResponse.json({ error: "الملف أكبر من 45 ميغابايت. ارفعه في مكان آخر والصق رابطه." }, { status: 413 });
 
   const buf = Buffer.from(await file.arrayBuffer());
   if (buf.subarray(0, 4).toString("latin1") !== "%PDF") return NextResponse.json({ error: "الملف ليس PDF صالحًا" }, { status: 400 });
