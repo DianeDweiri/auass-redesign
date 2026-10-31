@@ -21,7 +21,7 @@ export async function getEventsByType(type: EventType): Promise<EventRow[]> {
     .from("events")
     .select("*")
     .eq("type", type)
-    .order("event_date", { ascending: false });
+    .order("event_date", { ascending: false, nullsFirst: false }).order("id", { ascending: false });
 
   if (error) {
     console.error("Error fetching events:", error.message);
