@@ -21,6 +21,19 @@ async function upload(endpoint: string, file: File): Promise<string> {
   return d.url as string;
 }
 
+async function uploadVideo(file: File): Promise<string> {
+  if (file.size > 50 * 1024 * 1024) throw new Error("الفيديو أكبر من 50 ميغابايت. ارفعه على يوتيوب والصق الرابط.");
+  const r = await fetch("/admin/upload-video", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: file.type }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.signedUrl) throw new Error(d.error || "فشل الرفع");
+  const fd = new FormData();
+  fd.append("cacheControl", "31536000");
+  fd.append("", file);
+  const p = await fetch(d.signedUrl, { method: "PUT", headers: { "x-upsert": "false" }, body: fd });
+  if (!p.ok) throw new Error("فشل الرفع (" + p.status + ")");
+  return d.url as string;
+}
+
 function initial(cfg: ContentType, row: Row | null): Vals {
   const v: Vals = {};
   for (const f of cfg.fields) {
@@ -33,13 +46,41 @@ function initial(cfg: ContentType, row: Row | null): Vals {
   return v;
 }
 
-function RichField({ name, label, value, onChange, dir, onImages }: {
-  name: string; label: string; value: string; onChange: (v: string) => void; dir: "rtl" | "ltr"; onImages?: (urls: string[]) => void;
+function RichField({ name, label, value, onChange, dir, onImages, onVideos }: {
+  name: string; label: string; value: string; onChange: (v: string) => void; dir: "rtl" | "ltr";
+  onImages?: (urls: string[]) => void; onVideos?: (urls: string[]) => void;
 }) {
   const ref = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState(false);
   const [busy, setBusy] = useState(false);
+  const vidRef = useRef<HTMLInputElement>(null);
+  const [vbusy, setVbusy] = useState("");
+
+  function insertVideos(urls: string[]) {
+    const ins = urls.map((u) => `\n\n@[video](${u})\n\n`).join("");
+    edit((v, s, e) => ({ text: v.slice(0, s) + ins + v.slice(e), from: s + ins.length, to: s + ins.length }));
+    onVideos?.(urls);
+  }
+  async function onVideoFiles(files: FileList | null) {
+    const list = Array.from(files ?? []);
+    if (!list.length) return;
+    const urls: string[] = [];
+    try {
+      for (let i = 0; i < list.length; i++) {
+        setVbusy(`${i + 1}/${list.length}`);
+        try { urls.push(await uploadVideo(list[i])); }
+        catch (err) { window.alert((err instanceof Error ? err.message : "فشل رفع الفيديو") + " — " + list[i].name); }
+      }
+      if (urls.length) insertVideos(urls);
+    } finally { setVbusy(""); if (vidRef.current) vidRef.current.value = ""; }
+  }
+  const addVideoLink = () => {
+    const url = window.prompt("رابط الفيديو (YouTube / Instagram / Facebook / TikTok / Vimeo)")?.trim();
+    if (!url) return;
+    if (!/^https:\/\/\S+$/i.test(url)) { window.alert("الرابط يجب أن يبدأ بـ https://"); return; }
+    insertVideos([url]);
+  };
 
   function edit(fn: (v: string, s: number, e: number) => { text: string; from: number; to: number }) {
     const el = ref.current;
@@ -97,10 +138,13 @@ function RichField({ name, label, value, onChange, dir, onImages }: {
           <button type="button" onClick={addLink} className={tb}>رابط</button>
           <button type="button" onClick={bullets} className={tb}>قائمة</button>
           <button type="button" onClick={() => fileRef.current?.click()} disabled={busy} className={tb}>{busy ? "جارٍ الرفع…" : "صورة"}</button>
+          <button type="button" onClick={() => vidRef.current?.click()} disabled={!!vbusy} className={tb}>{vbusy ? `جارٍ الرفع ${vbusy}…` : "فيديو"}</button>
+          <button type="button" onClick={addVideoLink} className={tb}>رابط فيديو</button>
           <button type="button" onClick={() => setPreview((p) => !p)} className={tb}>{preview ? "تحرير" : "معاينة"}</button>
         </div>
       </div>
       <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={(e) => onFiles(e.target.files)} />
+      <input ref={vidRef} type="file" accept="video/mp4,video/webm,video/quicktime" multiple hidden onChange={(e) => onVideoFiles(e.target.files)} />
       <textarea
         ref={ref} name={name} dir={dir} rows={14} value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -208,6 +252,12 @@ export default function Editor({ cfg, row, saved }: { cfg: ContentType; row: Row
               return (
                 <RichField
                   key={f.name} name={f.name} label={label} value={str(f.name)} onChange={(v) => set(f.name, v)} dir={f.dir ?? "rtl"}
+                  onVideos={f.name.endsWith("_ar") && cfg.fields.some((x) => x.name === f.name.replace(/_ar$/, "_en")) ? (urls) => {
+                    const k = f.name.replace(/_ar$/, "_en");
+                    const cur = str(k);
+                    const add = urls.filter((u) => !cur.includes(u)).map((u) => `@[video](${u})`).join("\n\n");
+                    if (add) set(k, (cur.trim() ? cur.trim() + "\n\n" : "") + add);
+                  } : undefined}
                   onImages={f.name.endsWith("_ar") && cfg.fields.some((x) => x.name === f.name.replace(/_ar$/, "_en")) ? (urls) => {
                     const k = f.name.replace(/_ar$/, "_en");
                     const cur = str(k);

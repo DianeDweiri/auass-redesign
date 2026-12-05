@@ -39,7 +39,7 @@ export default async function AdminList({
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">
-          {cfg.label} <span className="text-base font-normal text-gray-400">({(count ?? 0).toLocaleString("ar-EG")})</span>
+          {cfg.label} <span className="text-base font-normal text-gray-400">({(count ?? 0).toLocaleString("en-US")})</span>
         </h1>
         <a href={`/admin/${cfg.key}/new`} className="rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-semibold text-[#050816] hover:bg-amber-300">+ {cfg.single} جديد</a>
       </div>
@@ -64,7 +64,7 @@ export default async function AdminList({
                   {cfg.publishedCol && r[cfg.publishedCol] === false && <span className={`${pill} border-amber-400/40 text-amber-300`}>مخفي</span>}
                   {badge && <span className={pill}>{badge}</span>}
                   {cfg.hasWp && r.wp_id != null && <span className={pill}>قديم</span>}
-                  {typeof dateRaw === "string" && dateRaw && new Date(dateRaw).toLocaleDateString("ar-EG", { year: "numeric", month: "short", day: "numeric" })}
+                  {typeof dateRaw === "string" && dateRaw && new Date(dateRaw).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
                 </span>
               </a>
             </li>
@@ -73,7 +73,7 @@ export default async function AdminList({
         {!rows.length && <li className="px-4 py-8 text-center text-gray-500">لا توجد نتائج.</li>}
       </ul>
 
-      <Pagination page={page} total={count ?? 0} size={SIZE} ar href={(p) => `/admin/${cfg.key}?page=${p}${q ? `&q=${encodeURIComponent(q)}` : ""}`} />
+      <Pagination page={page} total={count ?? 0} size={SIZE} ar latin href={(p) => `/admin/${cfg.key}?page=${p}${q ? `&q=${encodeURIComponent(q)}` : ""}`} />
     </div>
   );
 }

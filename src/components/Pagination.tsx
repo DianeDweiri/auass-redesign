@@ -1,6 +1,6 @@
 export default function Pagination({
-  page, total, size, href, ar,
-}: { page: number; total: number; size: number; href: (p: number) => string; ar: boolean }) {
+  page, total, size, href, ar, latin,
+}: { page: number; total: number; size: number; href: (p: number) => string; ar: boolean; latin?: boolean }) {
   const pages = Math.ceil(total / size);
   if (pages <= 1) return null;
   const nums: (number | "…")[] = [];
@@ -17,7 +17,7 @@ export default function Pagination({
           <span key={i} className="px-1 text-gray-500">…</span>
         ) : (
           <a key={i} href={href(n)} className={`${base} ${n === page ? "border-amber-400 bg-amber-400 font-semibold text-[#050816]" : "border-white/10 hover:border-amber-400/50"}`}>
-            {n.toLocaleString(ar ? "ar-EG" : "en")}
+            {n.toLocaleString(latin ? "en-US" : ar ? "ar-EG" : "en")}
           </a>
         )
       )}

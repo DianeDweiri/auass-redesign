@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import VideoEmbed from "@/components/VideoEmbed";
 
 const TOKEN = /(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*|https?:\/\/[^\s<>()]+|[\w.+-]+@[\w-]+\.[\w.-]+)/g;
 const LINK = "text-amber-300 underline underline-offset-4 decoration-amber-300/40 hover:decoration-amber-300 break-words";
@@ -37,6 +38,8 @@ export default function RichText({ text, className = "", images = false }: { tex
     <div className={`space-y-5 ${className}`}>
       {blocks.map((b, i) => {
         const lines = b.split("\n");
+        const vid = b.trim().match(/^@\[video\]\((https:\/\/[^)\s]+)\)$/);
+        if (vid) return <VideoEmbed key={i} url={vid[1]} />;
         const img = b.trim().match(/^!\[([^\]]*)\]\((https:\/\/[^)\s]+)\)$/);
         if (img) {
           return images ? (
@@ -86,7 +89,8 @@ export default function RichText({ text, className = "", images = false }: { tex
 // plain-text preview for cards (strips links/bold so no raw markdown shows)
 export function excerpt(text: string | null | undefined, max = 170) {
   if (!text) return "";
-  const t = text.replace(/!\[[^\]]*\]\([^)\s]+\)/g, "")
+  const t = text.replace(/@\[video\]\([^)\s]+\)/g, "")
+    .replace(/!\[[^\]]*\]\([^)\s]+\)/g, "")
     .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1")
     .replace(/\*\*/g, "")
     .replace(/https?:\/\/\S+/g, "")

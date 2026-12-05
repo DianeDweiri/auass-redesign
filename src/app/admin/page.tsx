@@ -17,7 +17,7 @@ export default async function AdminHome() {
         {CONTENT_TYPES.map((t, i) => (
           <div key={t.key} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
             <h2 className="text-lg font-semibold">{t.label}</h2>
-            <p className="mt-1 text-3xl font-bold text-amber-300">{counts[i].toLocaleString("ar-EG")}</p>
+            <p className="mt-1 text-3xl font-bold text-amber-300">{counts[i].toLocaleString("en-US")}</p>
             <div className="mt-4 flex gap-3 text-sm">
               <a href={`/admin/${t.key}`} className="rounded-lg border border-white/15 px-3 py-1.5 hover:border-amber-400/50">القائمة</a>
               <a href={`/admin/${t.key}/new`} className="rounded-lg bg-amber-400 px-3 py-1.5 font-semibold text-[#050816] hover:bg-amber-300">+ جديد</a>
