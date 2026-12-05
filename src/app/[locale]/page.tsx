@@ -35,19 +35,7 @@ export default async function Home({
   const newsItems = await getLatestNews(3);
   const latestArticles = await getLatestArticles(3);
   const latestActivities = (await getEventsByType("activity")).slice(0, 3);
-  // Add union photos here after putting them in public/gallery/
-  const gallery: { img: string; title: string }[] = [
-    // { img: "/gallery/1.jpg", title: "AUASS" },
-  ];
-  const heroSlides = [
-    ...(await getLatestNews(8))
-      .filter((n) => n.image_url)
-      .map((n) => ({
-        img: n.image_url as string,
-        title: (locale === "ar" ? n.title_ar : n.title_en) || n.title_ar || "",
-      })),
-    ...gallery,
-  ];
+  const heroSlides: { img: string; title: string }[] = [];
   const goalsItems = tGoals.raw("items") as { title: string; desc: string }[];
   const councilMembers = tCouncil.raw("members") as {
     name: string;

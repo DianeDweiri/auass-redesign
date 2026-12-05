@@ -96,7 +96,7 @@ export default function HeroStage({
     <section
       id="home"
       ref={root}
-      className="relative min-h-svh flex items-center justify-center px-6 pb-64 overflow-hidden select-none"
+      className="relative min-h-svh flex items-center justify-center px-6 pb-24 overflow-hidden select-none"
       style={{ touchAction: "pan-y" }}
     >
       <img
