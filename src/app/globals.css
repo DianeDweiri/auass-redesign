@@ -110,3 +110,10 @@ body, header, .rise { transition: background-color 0.3s ease, color 0.3s ease, b
 [data-theme="light"] .marker\:text-amber-400::marker { color: #b45309; }
 [data-theme="light"] .text-emerald-300 { color: #047857; }
 [data-theme="light"] .text-red-300 { color: #b91c1c; }
+
+/* latest-content ticker */
+@keyframes ticker-move { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-track { animation: ticker-move linear infinite; }
+.ticker-rev { animation-direction: reverse; }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; overflow-x: auto; } }

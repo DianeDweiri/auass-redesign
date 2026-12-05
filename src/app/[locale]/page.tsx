@@ -8,6 +8,7 @@ import { getLatestArticles } from "@/lib/articles";
 import { getEventsByType } from "@/lib/events";
 import HeroStage from "@/components/HeroStage";
 import SkyToday from "@/components/SkyToday";
+import LatestTicker from "@/components/LatestTicker";
 
 export default async function Home({
   params,
@@ -65,6 +66,8 @@ export default async function Home({
           <SkyToday locale={locale} />
         </div>
       </HeroStage>
+
+      <LatestTicker locale={locale} />
 
       <section className="px-6 py-16 max-w-4xl mx-auto">
         <div className="relative rounded-2xl overflow-hidden p-[2px]" style={{background: "linear-gradient(135deg, #b8860b, #ffd700, #b8860b, #daa520)"}}>
